@@ -3,7 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Portfolio directeur de création</title>
+<title>Mamadou Mallé — Directeur de création</title>
+<meta name="description" content="Directeur de création chez McCann Conakry. Plateformes de marque et campagnes 360°, réalisées en film, motion 2D et 3D, illustration, jumeaux numériques et espaces de marque.">
+<meta name="theme-color" content="#0b1d45">
+<link rel="canonical" href="https://martimalle.github.io/portfolio/">
+<link rel="icon" href="media/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="media/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mamadou Mallé">
+<meta property="og:title" content="Mamadou Mallé — Directeur de création">
+<meta property="og:description" content="Directeur de création chez McCann Conakry. Plateformes de marque et campagnes 360°, réalisées en film, motion 2D et 3D, illustration, jumeaux numériques et espaces de marque.">
+<meta property="og:url" content="https://martimalle.github.io/portfolio/">
+<meta property="og:image" content="https://martimalle.github.io/portfolio/media/og-fr.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Portrait de Mamadou Mallé, directeur de création">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="media/portrait-hero-3-m.webp" media="(max-aspect-ratio: 1/1)" fetchpriority="high">
+<link rel="preload" as="image" href="media/portrait-hero-3.webp" media="(min-aspect-ratio: 1/1)" fetchpriority="high">
+<script>
+/* langue : ?lang=en|fr, sinon choix mémorisé, sinon langue du navigateur. Le dictionnaire anglais n'est chargé qu'en anglais. */
+(function(){var q=null,s=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+try{s=localStorage.getItem('lang')}catch(e){}
+var l=q||s||((navigator.language||'fr').toLowerCase().indexOf('fr')===0?'fr':'en');if(l!=='en')l='fr';
+if(q){try{localStorage.setItem('lang',l)}catch(e){}}
+window.LANG=l;document.documentElement.lang=l;
+if(l==='en')document.write('<script src="i18n/en.js"><\/script>');})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -411,7 +439,11 @@ html.intro .hero *,html.intro .hd,html.intro .hd *{animation-play-state:paused!i
 @media(max-width:700px){.board{grid-template-columns:minmax(0,1fr)}.board figure{border-right:0;border-bottom:2px solid rgba(255,255,255,.8);justify-items:start}.cell b{font-size:30px}}
 </style>
 <script>
-(function(){var d=document.documentElement;
+(function(){var d=document.documentElement;window.__clapSkip=function(){};
+/* clap : seulement à la première visite (ou avec ?clap), jamais en mode économie de données */
+var vu=false;try{vu=localStorage.getItem('clapVu')==='1';localStorage.setItem('clapVu','1')}catch(e){}
+if(/[?&]clap\b/.test(location.search))vu=false;
+if(vu||(navigator.connection&&navigator.connection.saveData))return;
 if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 d.classList.add('clap','intro');
 var end=function(){d.classList.remove('intro','clap')};
@@ -521,6 +553,19 @@ addEventListener('keydown',function(e){if(e.key==='Escape')end()},{once:true});
 @media(max-width:900px){.row{grid-template-columns:78px minmax(0,1fr) minmax(0,1.2fr) 128px}}
 @media(max-width:700px){.row{grid-template-columns:60px minmax(0,1fr) 104px}.o3{width:58px;height:58px;--z:1}}
 
+/* contact : disponibilité, WhatsApp, CV */
+.dispo{display:flex;align-items:center;gap:12px;margin:26px 0 0;color:#c9d6ff;font-size:clamp(15px,1.2vw,18px)}
+.dispo .dot{flex:none;width:9px;height:9px;border-radius:50%;background:var(--a2);animation:dpulse 2.2s infinite}
+@keyframes dpulse{0%{box-shadow:0 0 0 0 rgba(143,176,240,.55)}70%,100%{box-shadow:0 0 0 12px rgba(143,176,240,0)}}
+.cta2{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid rgba(255,255,255,.4);color:#fff;text-decoration:none;font-size:15px;font-weight:400;transition:background .3s,color .3s,border-color .3s}
+.btn:hover,.btn:focus-visible{background:#fff;color:#0b1d45;border-color:#fff}
+.btn.wa{background:#fff;color:#0b1d45;border-color:#fff;font-weight:700}.btn.wa:hover{background:var(--a2);border-color:var(--a2)}
+.ctg .lk{color:inherit}
+.waf{position:fixed;right:16px;bottom:16px;z-index:45;display:none;place-items:center;width:56px;height:56px;border-radius:50%;background:#fff;color:#0b1d45;box-shadow:0 10px 30px rgba(0,0,0,.35);opacity:0;transform:translateY(20px) scale(.9);pointer-events:none;transition:opacity .4s,transform .4s var(--e)}
+.waf svg{width:26px;height:26px}
+@media (max-width:700px){.waf{display:grid}.pasthero:not(.atct) .waf{opacity:1;transform:none;pointer-events:auto}.btn{flex:1 1 100%;justify-content:center}}
+.lng{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;margin-left:clamp(10px,1.6vw,26px)}
 /* légèreté sur téléphone : moins d'effets coûteux pour le processeur graphique */
 @media (max-width:700px),(hover:none){
 .gr::before{animation:none}
@@ -621,6 +666,7 @@ addEventListener('keydown',function(e){if(e.key==='Escape')end()},{once:true});
     <a class="lk lab" href="#apropos">À propos</a>
     <a class="lk lab" href="#archive">Archive</a>
     <a class="lk lab keep" href="#contact">Contact</a>
+    <button class="lk lab keep lng" id="lng" type="button" lang="en" aria-label="English version">EN</button>
   </nav>
 </header>
 
@@ -735,13 +781,16 @@ addEventListener('keydown',function(e){if(e.key==='Escape')end()},{once:true});
   </section>
 
   <div class="kente" aria-hidden="true"></div>
+  <a class="waf" id="waf" href="https://wa.me/224626262674" target="_blank" rel="noopener" aria-label="Écrire sur WhatsApp"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg></a>
   <section class="sec ct gr" id="contact">
     <div class="ctx">
     <p class="lab" style="color:var(--g);margin:0 0 18px">Une campagne, un film, un lieu à capturer ou à aménager</p>
     <a class="big d rv" id="mail" href="mailto:martimalle@gmail.com">Parlons de votre projet →</a>
+    <p class="dispo rv"><span class="dot" aria-hidden="true"></span><span data-c="dispo"></span></p>
+    <div class="cta2 rv"><a class="btn wa" id="wa" href="https://wa.me/224626262674" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg><span>Écrire sur WhatsApp</span></a><a class="btn" id="cvdl" href="cv/cv-mamadou-malle-fr.pdf" download><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 20h14"/></svg><span>Télécharger le CV (PDF)</span></a></div>
     <div class="ctg rv">
       <div><span class="lab">E-mail</span><span data-c="email">martimalle@gmail.com</span></div>
-      <div><span class="lab">Téléphone</span><span data-c="telephone"></span></div>
+      <div><span class="lab">Téléphone</span><span id="tels"></span></div>
       <div><span class="lab">Basé à</span><span data-c="ville"></span></div>
       <div><span class="lab">Ailleurs</span><span class="soc" id="soc"><a class="lk" href="https://vimeo.com">Vimeo</a><a class="lk" href="https://www.behance.net">Behance</a><a class="lk" href="https://www.instagram.com">Instagram</a><a class="lk" href="https://www.linkedin.com">LinkedIn</a></span></div>
     </div>
@@ -764,6 +813,31 @@ addEventListener('keydown',function(e){if(e.key==='Escape')end()},{once:true});
 
 <script>
 {
+/* ---------- traduction (anglais) : dictionnaire i18n/en.js, généré par i18n/build.py ---------- */
+const TR=(()=>{
+  const D=window.LANG==='en'&&window.I18N_DATA;if(!D)return null;
+  const M=D.map,R=D.rules.map(([a,b])=>[new RegExp(a),b]);
+  const t=v=>{if(typeof v!=='string')return v;const k=v.trim();if(!k||!/[A-Za-zÀ-ÿ]/.test(k))return v;
+    let r=Object.prototype.hasOwnProperty.call(M,k)?M[k]:null;
+    if(r==null)for(const [re,to] of R){if(re.test(k)){r=k.replace(re,to);break}}
+    return r==null||r===k?v:v.replace(k,r)};
+  const ATT=['alt','aria-label','title','placeholder'];
+  const node=n=>{const p=n.parentNode;if(!p||/^(SCRIPT|STYLE)$/.test(p.nodeName))return;const v=t(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v};
+  const attrs=e=>ATT.forEach(a=>{const v=e.getAttribute(a);if(v){const w=t(v);if(w!==v)e.setAttribute(a,w)}});
+  const scan=root=>{if(root.nodeType===3){node(root);return}if(root.nodeType!==1)return;
+    attrs(root);root.querySelectorAll('[alt],[aria-label],[title],[placeholder]').forEach(attrs);
+    const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;const L=[];while(n=w.nextNode())L.push(n);L.forEach(node)};
+  const deep=o=>{if(typeof o==='string')return t(o);
+    if(Array.isArray(o)){o.forEach((x,i)=>{o[i]=deep(x)});return o}
+    if(o&&Object.getPrototypeOf(o)===Object.prototype){Object.keys(o).forEach(k=>{o[k]=deep(o[k])})}
+    return o};
+  document.title=t(document.title);
+  scan(document.body);
+  new MutationObserver(ms=>ms.forEach(m=>{if(m.type==='characterData')node(m.target);else if(m.type==='attributes')attrs(m.target);else m.addedNodes.forEach(scan)}))
+    .observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATT});
+  return {t,deep};
+})();
+const L=o=>TR?TR.deep(o):o;
 /* =====================================================================
    CONTENU — remplacez ici vos propres éléments, rubrique par rubrique.
    Textes : modifiez les chaînes entre guillemets.
@@ -814,13 +888,17 @@ const CT={
   /* ---- Contact ---- */
   email:'martimalle@gmail.com',
   telephone:'+224 626 26 26 74 · +224 620 57 19 06',
+  whatsapp:'224626262674',   /* numéro WhatsApp, chiffres seulement, indicatif compris */
+  dispo:'Disponible pour des missions de direction de création et de réalisation.',
+  cv:{fr:'cv/cv-mamadou-malle-fr.pdf',en:'cv/cv-mamadou-malle-en.pdf'},
   ville:'Conakry, Guinée',
   reseaux:[['Vimeo','https://vimeo.com'],['Behance','https://www.behance.net'],['Instagram','https://www.instagram.com'],['LinkedIn','https://www.linkedin.com']]  /* à remplacer par vos profils */
 };
+L(CT);
 /* Disciplines (DI) et projets (W) plus bas : chaque entrée accepte aussi img:'' ou video:''.
    Un projet avec ft:1 apparaît dans la bobine « Créations sélectionnées ». */
 const C={v:'#2c55b0',u:'#0b1d45',k:'#0e0e10',s:'#e9edf5',r:'#c9d6ff',b:'#9fb6e8',w:'#fafafa',o:'#8fb0f0'};
-const DISC={film:'Film',d3:'3D',d2:'Animation 2D',ill:'Illustration',scan:'Jumeau numérique',esp:'Espace'};
+const DISC={film:'Film',d3:'3D',d2:'Animation 2D',ill:'Illustration',scan:'Jumeau numérique',esp:'Espace'};L(DISC);
 const DI=[
   {k:'film',n:'Film & live action',c:'uov',p:'Scénario, storyboard, réalisation, montage, VFX et post-production, du spot TV au format court.',t:'Premiere Pro · After Effects · Final Cut Pro'},
   {k:'d3',n:'3D & CGI',c:'kwu',p:'Animation et modélisation 3D, sculpture, texturing, tracking et rendu.',t:'Cinema 4D · Maya · ZBrush · KeyShot'},
@@ -828,7 +906,7 @@ const DI=[
   {k:'ill',n:'Illustration',c:'vko',p:'Illustration numérique, roughs, storyboards et bande dessinée.',t:'Photoshop · Sketchbook Pro · Wacom Cintiq'},
   {k:'scan',n:'Jumeaux numériques',c:'kwv',p:'Captures photogrammétriques et lidar de lieux, d’objets et de personnes, pour visites virtuelles, VFX et archives.',t:'Photogrammétrie · lidar · Gaussian splatting'},
   {k:'esp',n:'Espaces',c:'ksu',p:'Scénographies de stands, d’agences et d’évènements : concept, plans 3D, signalétique et suivi de chantier.',t:'Plans · rendus 3D · suivi de fabrication'}
-];
+];L(DI);
 const W=[
   {t:'Lumière de nuit',f:'Film publicitaire 45 s',cl:'Opérateur télécom',y:2026,d:['film','d3'],c:'uov',ft:1,ctx:'Lancer une offre de forfaits nuit auprès des 18 à 30 ans.',idea:'La nuit comme un deuxième jour : une ville qui s’allume quand les autres dorment.',make:'Tournage de nuit en deux jours, ciel et lumières de la ville complétés en 3D.',role:'Concept, réalisation, direction artistique de la 3D.',liv:['Film 45 s','Versions 15 s et 6 s','Key visuals']},
   {t:'La ville en double',f:'Jumeau numérique interactif',cl:'Promoteur immobilier',y:2025,d:['scan','d3'],c:'kwv',ft:1,ctx:'Faire visiter un siège social avant la fin du chantier.',idea:'Un double numérique exact du bâtiment, explorable sur le web.',make:'Capture photogrammétrique et lidar, nettoyage, mise en lumière et rendu temps réel.',role:'Direction de la capture, direction artistique, supervision 3D.',liv:['Visite interactive','Film 60 s','Plans fixes 4K']},
@@ -838,7 +916,7 @@ const W=[
   {t:'Le geste juste',f:'Documentaire de marque 3 min',cl:'Atelier textile',y:2024,d:['film'],c:'svo',ctx:'Raconter le savoir-faire d’un atelier textile.',idea:'Filmer les mains, jamais les visages : le geste comme personnage.',make:'Tournage en lumière naturelle, montage et étalonnage.',role:'Réalisation, cadrage, montage.',liv:['Film 3 min','Portraits photo']},
   {t:'Atlas',f:'Film produit 3D 30 s',cl:'Marque d’électronique',y:2023,d:['d3'],c:'kwu',ft:1,ctx:'Présenter un téléphone avant que les photos produit existent.',idea:'L’objet comme une planète : chaque face devient un paysage.',make:'Modélisation, look development, animation et rendu 3D.',role:'Concept, direction artistique 3D.',liv:['Film 30 s','Visuels produit','Boucles réseaux sociaux']},
   {t:'Maison ouverte',f:'Aménagement d’agence',cl:'Réseau d’agences bancaires',y:2023,d:['esp','ill'],c:'uso',ctx:'Moderniser l’accueil d’un réseau d’agences.',idea:'Une agence ouverte comme une maison : un salon plutôt qu’un guichet.',make:'Aménagement, mobilier sur mesure, fresque illustrée et signalétique.',role:'Concept, aménagement, illustration de la fresque.',liv:['Plans','Fresque de 12 m','Charte de signalétique']}
-];
+];L(W);
 const esc=v=>String(v).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 let uid=0;
 /* ---------- visuels 3D animés des projets (CSS 3D, unités relatives au cadre) ---------- */
@@ -1051,6 +1129,12 @@ document.querySelectorAll('[data-c]').forEach(e=>{if(CT[e.dataset.c])e.textConte
 const [pre,...fam]=CT.nom.split(' ');
 document.querySelectorAll('.nm>span,.logo').forEach(e=>{e.innerHTML=`<span class="l3">${esc(pre)}</span> ${esc(fam.join(' '))}`});
 document.getElementById('mail').href='mailto:'+CT.email;
+document.getElementById('tels').innerHTML=CT.telephone.split('·').map(t=>t.trim()).map(t=>`<a class="lk" href="tel:${esc(t.replace(/\s/g,''))}">${esc(t)}</a>`).join('<br>');
+document.getElementById('cvdl').href=(CT.cv&&(CT.cv[window.LANG]||CT.cv.fr))||'#';
+{const b=document.getElementById('lng'),en=window.LANG==='en';b.textContent=en?'FR':'EN';b.lang=en?'fr':'en';b.setAttribute('aria-label',en?'Version française':'English version');
+ b.addEventListener('click',()=>{const n=en?'fr':'en';try{localStorage.setItem('lang',n)}catch(e){}const u=new URL(location.href);u.searchParams.set('lang',n);location.href=u.toString()})}
+['wa','waf'].forEach(id=>{const a=document.getElementById(id);if(a&&CT.whatsapp)a.href='https://wa.me/'+CT.whatsapp});
+{const io=new IntersectionObserver(([e])=>document.documentElement.classList.toggle('pasthero',!e.isIntersecting));const h=document.querySelector('.hero');h&&io.observe(h);const c=new IntersectionObserver(([e])=>document.documentElement.classList.toggle('atct',e.isIntersecting));c.observe(document.getElementById('contact'))}
 document.getElementById('play').href=CT.showreelLien;
 document.getElementById('soc').innerHTML=CT.reseaux.map(([n,u])=>`<a class="lk" href="${esc(u)}">${esc(n)}</a>`).join('');
 document.getElementById('facts').innerHTML=CT.faits.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('');
