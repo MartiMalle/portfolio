@@ -109,11 +109,11 @@ P = {
                         gal=['Capture d’écran 2026-12-06 à 23.40.20.png', G + 'OGC I Orange ambassadeur Guirassy écran 68cmx120cm3.jpg', 'Capture d’écran 2026-12-06 à 23.44.10.png', G + 'P2.png', G + 'col 1.png', 'Capture d’écran 2026-12-06 à 23.41.51.png']),
     'orange-est-la': dict(poster=('i', 'Book/jpg/OGC I PROMO HAJJ I 4x3 .jpg'),
                           gal=['Capture d’écran 2026-12-07 à 00.02.11.png', G + 'OGC I REFONTE CHOCO I Digital 1080x1920.png', G + 'OGC I REFONTE CHOCO I Digital 1080x19202.png', G + 'OGC I REFONTE CHOCO I Digital 1080x19203.png', 'Book/jpg/OGC I OFFRE DEPLIANT A5 .jpg', 'Capture d’écran 2026-12-07 à 00.01.39.png']),
-    'om-anim': dict(montage=[(A + 'Spot Caravane Tabaski OM.mp4', 2, 6), (A + 'Spot Refonte Pass Nuit 25 09 26.mp4', 3, 6), (A + 'Paiement marchand Djoula 26 08 25.m4v', 2, 6),
+    'om-anim': dict(montage=[(A + 'Spot Refonte Pass Nuit 25 09 26.mp4', 1, 12), (A + 'Paiement marchand Djoula 26 08 25.m4v', 2, 6),
                              (A + 'Parrainage Max it O1 12 25.m4v', 8, 6), (A + 'Nouveaux Pass Internet 24 09 25.m4v', 3, 6), (A + 'Spot TV MEGAWIN 2025.m4v', 6, 6),
                              (A + 'Spot Offres Pro OM.m4v', 5, 6), (A + "Tombola Fin d'Année.m4v", 2, 6)],
-                    loop=(A + 'Spot Caravane Tabaski OM.mp4', 2), poster=('v', A + 'Spot Caravane Tabaski OM.mp4', 5),
-                    galv=[(A + 'Spot Refonte Pass Nuit 25 09 26.mp4', 6), (A + 'Paiement marchand Djoula 26 08 25.m4v', 8), (A + 'Spot TV MEGAWIN 2025.m4v', 10), (A + 'Parrainage Max it O1 12 25.m4v', 20)]),
+                    loop=(A + 'Spot Refonte Pass Nuit 25 09 26.mp4', 1), poster=('v', A + 'Spot Refonte Pass Nuit 25 09 26.mp4', 3),
+                    galv=[(A + 'Nouveaux Pass Internet 24 09 25.m4v', 3), (A + 'Paiement marchand Djoula 26 08 25.m4v', 8), (A + 'Spot TV MEGAWIN 2025.m4v', 10), (A + 'Parrainage Max it O1 12 25.m4v', 20)]),
     'siege': dict(poster=('i', 'Espaces/Branding Siège Orange Guinnée/IMG_0372.png'),
                   gal=['Espaces/Branding Siège Orange Guinnée/IMG_0373.png', 'Espaces/Branding Siège Orange Guinnée/IMG_0388.png', 'Espaces/Branding Siège Orange Guinnée/IMG_0390.png', 'Espaces/Branding Siège Orange Guinnée/IMG_3264.png',
                        'Espaces/Interieur 2.png', 'Espaces/Interieur 6.png', '3D & CGI/Facade B.png', '3D & CGI/Face bonne.png']),
@@ -142,10 +142,10 @@ P = {
                  galv=[(B + 'Anim Générique Orange Awards.mov', 3), (B + 'Bilboard Afrobasket 2011 (version ORTM).mov', 9.8), (B + 'GENERIQUE TNT SAT AFRICA HD2.mp4', 6)]),
 }
 
-SHOWREEL = [(F + 'Spot Resto Casablanca.mp4', 40, 4), (A + 'Spot Caravane Tabaski OM.mp4', 2, 3.5), ('3D & CGI/Jingle Intro.mp4', 0.5, 4),
+SHOWREEL = [(F + 'Spot Resto Casablanca.mp4', 40, 4), (A + 'Spot Refonte Pass Nuit 25 09 26.mp4', 1, 3.5), ('3D & CGI/Jingle Intro.mp4', 0.5, 4),
             (F + 'SGG FInal PAD.mov', 40, 4), (F + 'Spot Resto Casablanca.mp4', 14, 3.5), (A + 'Spot DANASTROL.mp4', 10, 3.5),
             (F + 'spot testimonial Bouba valid.mp4', 4, 3.5), (J + 'RPReplay_Final1697541244.mov', 20, 3.5), (F + 'SGG FInal PAD.mov', 18, 3.5),
-            (A + 'Spot Refonte Pass Nuit 25 09 26.mp4', 3, 3.5), (F + 'Spot TV Coyah 26 06 19.mp4', 1, 3.5), ('3D & CGI/JOURNAL OMEA Concept Globe.m4v', 0, 3.5),
+            (A + 'Spot Offres Pro OM.m4v', 5, 3.5), (F + 'Spot TV Coyah 26 06 19.mp4', 1, 3.5), ('3D & CGI/JOURNAL OMEA Concept Globe.m4v', 0, 3.5),
             (F + 'Film couverture réseau.mp4', 2, 3.5), (F + 'spot testimonial Djouma valid.mp4', 6, 3.5), (A + 'Spot TV MEGAWIN 2025.m4v', 6, 3.5),
             ('3D & CGI/Anim LOGO Casa 1.mp4', 0, 4), (F + 'spot testimonial Fatoumata valid.mp4', 30, 4), ('3D & CGI/FINAL COMP.mp4', 4, 5)]
 

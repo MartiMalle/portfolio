@@ -7,6 +7,10 @@
 <meta name="description" content="Directeur de création chez McCann Conakry. Plateformes de marque et campagnes 360°, réalisées en film, motion 2D et 3D, illustration, jumeaux numériques et espaces de marque.">
 <meta name="theme-color" content="#0b1d45">
 <link rel="canonical" href="https://martimalle.github.io/portfolio/">
+<link rel="alternate" hreflang="fr" href="https://martimalle.github.io/portfolio/">
+<link rel="alternate" hreflang="en" href="https://martimalle.github.io/portfolio/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://martimalle.github.io/portfolio/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Mamadou Mallé", "jobTitle": "Directeur de création", "url": "https://martimalle.github.io/portfolio/", "image": "https://martimalle.github.io/portfolio/media/og-fr.jpg", "email": "mailto:martimalle@gmail.com", "worksFor": {"@type": "Organization", "name": "McCann Conakry"}, "founder": {"@type": "Organization", "name": "Yéli", "description": "Studio de capture de jumeaux numériques"}, "address": {"@type": "PostalAddress", "addressLocality": "Conakry", "addressCountry": "GN"}, "knowsAbout": ["Direction de création", "Réalisation de films", "Motion design 3D", "Illustration 3D", "IA générative", "Jumeaux numériques", "Photogrammétrie", "Design d’espaces de marque"]}</script>
 <link rel="icon" href="media/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="media/apple-touch-icon.png">
 <meta property="og:type" content="website">
@@ -299,6 +303,21 @@ dialog::backdrop{background:#000}
 .row .ico{transition:transform .6s var(--e)}
 .row:hover .ico{color:#fff;transform:rotate(-6deg) scale(1.08)}
 .st5 .ico{width:44px;height:44px;margin-bottom:14px}
+/* étude de cas */
+.cas .h2{max-width:16ch}
+.cst{list-style:none;margin:0;padding:0;display:grid;gap:clamp(36px,5vw,64px);counter-reset:none}
+.cst li{display:grid;grid-template-columns:clamp(56px,8vw,120px) 1fr;gap:clamp(16px,3vw,40px);padding-top:clamp(20px,3vw,32px);border-top:1px solid var(--l)}
+.cst .n{font-size:clamp(28px,3.4vw,48px);font-weight:300;color:var(--a2);font-variant-numeric:tabular-nums;line-height:1}
+.cst h3{font-size:clamp(24px,2.6vw,38px);margin:0 0 10px}
+.cst p{max-width:60ch;color:#cfcfcf;margin:0 0 12px;font-size:clamp(16px,1.3vw,19px);line-height:1.5}
+.cst .csr{color:var(--g);font-size:15px}
+.csg{display:grid;gap:10px;margin-top:18px}.csg.c2{grid-template-columns:1fr 1fr}.csg.c3{grid-template-columns:repeat(3,1fr)}
+.csg img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:4px;background:#111}
+.csg figure{margin:0}.csg figcaption{margin-top:8px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--g)}
+@media (max-width:700px){.cst li{grid-template-columns:1fr}.csg.c2,.csg.c3{grid-template-columns:1fr}}
+/* fiche projet : appel à l'action et partage */
+.dcta{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 8px}
+.dcta .btn:not(.wa){color:inherit}
 /* frise du parcours */
 .tl2{margin:0 0 clamp(36px,5vw,64px)}
 .tl2 .ax{position:relative;height:22px;margin-top:10px;border-top:1px solid var(--k)}
@@ -729,6 +748,21 @@ addEventListener('keydown',function(e){if(e.key==='Escape')end()},{once:true});
   </section>
 
   <div class="kente" aria-hidden="true"></div>
+  <section class="sec gr cas" id="cas" aria-labelledby="cast">
+    <p class="lab rv" style="color:var(--g)">Étude de cas · Orange Moyen-Orient et Afrique · 2026</p>
+    <h2 class="d h2 rv" id="cast">OMEA News, du brief à l’antenne</h2>
+    <ol class="cst">
+      <li class="rv"><span class="n">01</span><div><h3 class="d">Le brief</h3><p>Donner aux filiales d’Orange en Afrique et au Moyen-Orient un rendez-vous d’information commun.</p></div></li>
+      <li class="rv"><span class="n">02</span><div><h3 class="d">L’idée</h3><p>Un vrai journal télévisé de marque : une identité OMEA News, un jingle, des plateaux virtuels et des reportages par pays.</p></div></li>
+      <li class="rv"><span class="n">03</span><div><h3 class="d">L’habillage</h3><p>Des pistes d’habillage 3D (globe, connexion, loupe), le jingle et les titres animés.</p>
+        <div class="csg c2"><img src="media/p/omea/g6.webp" alt="Habillage 3D d’OMEA News" width="1280" height="720" loading="lazy" decoding="async"><img src="media/p/omea/g7.webp" alt="Titres animés d’OMEA News" width="1400" height="788" loading="lazy" decoding="async"></div></div></li>
+      <li class="rv"><span class="n">04</span><div><h3 class="d">Trois plateaux virtuels</h3><p>Trois directions pour un même journal : minimaliste, afro, high-tech.</p>
+        <div class="csg c3"><figure><img src="media/p/omea/g3.webp" alt="Plateau virtuel minimaliste" width="1400" height="764" loading="lazy" decoding="async"><figcaption>Minimaliste</figcaption></figure><figure><img src="media/p/omea/g2.webp" alt="Plateau virtuel afro" width="1400" height="781" loading="lazy" decoding="async"><figcaption>Afro</figcaption></figure><figure><img src="media/p/omea/g1.webp" alt="Plateau virtuel high-tech" width="1400" height="764" loading="lazy" decoding="async"><figcaption>High-tech</figcaption></figure></div></div></li>
+      <li class="rv"><span class="n">05</span><div><h3 class="d">À l’antenne</h3><p>Une deuxième édition consacrée à Madagascar.</p><p class="csr">Direction de création, conception de l’habillage et des plateaux 3D, suivi de la réalisation.</p>
+        <button type="button" class="btn wa" id="casplay"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15l13-7.5z"/></svg><span>Voir l’extrait de 70 s</span></button></div></li>
+    </ol>
+  </section>
+
   <section class="lt sec pat" id="disciplines">
     <h2 class="d h2 rv">Ce que je fais</h2>
     <div class="idx" id="idx"></div>
@@ -1157,12 +1191,17 @@ document.querySelectorAll('.nm>span,.logo').forEach(e=>{e.innerHTML=`<span class
 document.getElementById('mail').href='mailto:'+CT.email;
 document.getElementById('tels').innerHTML=CT.telephone.split('·').map(t=>t.trim()).map(t=>`<a class="lk" href="tel:${esc(t.replace(/\s/g,''))}">${esc(t)}</a>`).join('<br>');
 document.getElementById('cvdl').href=(CT.cv&&(CT.cv[window.LANG]||CT.cv.fr))||'#';
+/* dans l'artefact Claude, les liens de téléchargement simples sont bloqués : on passe par la capacité « downloads » */
+if(window.claude&&typeof window.claude.use==='function'){const a=document.getElementById('cvdl');
+  window.claude.use('downloads').then(dl=>{if(!dl)return;let blob=null;fetch(a.getAttribute('href')).then(r=>r.ok?r.blob():null).then(b=>{blob=b}).catch(()=>{});
+    a.addEventListener('click',async ev=>{ev.preventDefault();try{const b=blob||await (await fetch(a.getAttribute('href'))).blob();await dl.save({filename:a.getAttribute('href').split('/').pop(),data:b})}
+      catch(err){if(err&&(err.code==='declined'||err.code==='rate_limited'))return;window.open(a.href,'_blank','noopener')}})}).catch(()=>{})}
 {const b=document.getElementById('lng'),en=window.LANG==='en';b.textContent=en?'FR':'EN';b.lang=en?'fr':'en';b.setAttribute('aria-label',en?'Version française':'English version');
  b.addEventListener('click',()=>{const n=en?'fr':'en';try{localStorage.setItem('lang',n)}catch(e){}const u=new URL(location.href);u.searchParams.set('lang',n);location.href=u.toString()})}
-['wa','waf'].forEach(id=>{const a=document.getElementById(id);if(a&&CT.whatsapp)a.href='https://wa.me/'+CT.whatsapp});
+['wa','waf'].forEach(id=>{const a=document.getElementById(id);if(a&&CT.whatsapp)a.href='https://wa.me/'+CT.whatsapp+'?text='+encodeURIComponent(window.LANG==='en'?'Hello Mamadou, I saw your portfolio and I would like to talk about a project.':'Bonjour Mamadou, j’ai vu votre portfolio et j’aimerais vous parler d’un projet.')});
 {const io=new IntersectionObserver(([e])=>document.documentElement.classList.toggle('pasthero',!e.isIntersecting));const h=document.querySelector('.hero');h&&io.observe(h);const c=new IntersectionObserver(([e])=>document.documentElement.classList.toggle('atct',e.isIntersecting));c.observe(document.getElementById('contact'))}
 document.getElementById('play').href=CT.showreelLien;
-document.getElementById('soc').innerHTML=CT.reseaux.map(([n,u])=>`<a class="lk" href="${esc(u)}">${esc(n)}</a>`).join('');
+{const rs=CT.reseaux.filter(([n,u])=>/^https:\/\/[^/]+\/[^/?#]+/.test(u)),so=document.getElementById('soc');if(rs.length)so.innerHTML=rs.map(([n,u])=>`<a class="lk" href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join('');else so.parentNode.remove()}
 document.getElementById('facts').innerHTML=CT.faits.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('');
 zf.innerHTML=media(CT.showreel,'film','uov',99);
 const setImg=(id,src)=>{const el=document.getElementById(id);if(!el||!src||el.getAttribute('src')===src)return;el.removeAttribute('srcset');const ps=el.parentNode.tagName==='PICTURE'&&el.parentNode.querySelector('source');if(ps)ps.remove();el.src=src};
@@ -1184,8 +1223,8 @@ document.getElementById('gains').innerHTML=CT.gains.map(([t,x])=>`<div class="rv
 /* frise du parcours */
 {
   const Y0=2006,Y1=2026,pc=y=>((y-Y0)/(Y1-Y0)*100).toFixed(2);
-  const SEG=[[2006,2011,'Graphiste et vidéaste','DFA'],[2011,2014,'Directeur artistique','DFA'],[2014,2018,'Directeur de création','DFA'],[2018,2026,'Directeur de création','McCann Conakry']];
-  const shade=['#e3eafb','#a9c1f2','#6f93dd','#3d67c4'];
+  const SEG=[[2006,2011,'Graphiste et vidéaste','DFA'],[2011,2014,'Directeur artistique','DFA'],[2014,2018,'Directeur de création','DFA'],[2018,2026,'Directeur de création','McCann Conakry'],[2022,2026,'Fondateur','Yéli']];
+  const shade=['#e3eafb','#a9c1f2','#6f93dd','#3d67c4','repeating-linear-gradient(135deg,#8fb0f0 0 6px,#3d67c4 6px 12px)'];
   document.getElementById('tl2').innerHTML=SEG.map(([a,b,t,o],i)=>{const right=a>=2016;return `<div class="gt" style="--i:${i}"><span class="bar" style="left:${pc(a)}%;width:calc(${pc(b)}% - ${pc(a)}% - 3px);background:${shade[i]}"></span><span class="tx" style="${right?`right:${(100-pc(b)).toFixed(2)}%;text-align:right`:`left:${pc(a)}%`}"><b>${esc(t)}</b> <span>· ${esc(o)} · ${a}–${b===2026?'auj.':b}</span></span></div>`}).join('')+`<div class="ax">${[2006,2010,2014,2018,2022,2026].map(y=>`<span style="left:${pc(y)}%">${y===2026?'Aujourd\u2019hui':y}</span>`).join('')}</div>`;
 }
 const dlist=L=>`<dl>${L.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>`;
@@ -1215,18 +1254,31 @@ if(matchMedia('(hover:hover)').matches){
 
 /* fiche projet */
 const dlg=document.getElementById('dlg');
+const SITE='https://martimalle.github.io/portfolio/';
+const tt=v=>(window.LANG==='en'&&window.I18N_DATA&&window.I18N_DATA.map[v])||v;
+const waLink=t=>'https://wa.me/'+CT.whatsapp+'?text='+encodeURIComponent(t);
+const WA_SVG='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>';
 const open=i=>{
   const p=W[i];
   const da=document.getElementById('dart');
   da.className='dart'+(p.film?' vid':'')+(p.vt?' vt':'');
   da.innerHTML=p.film?`<video src="${esc(p.film)}" poster="${esc(p.vt?`media/p/${p.m}/fposter.webp`:p.img)}" controls playsinline preload="metadata"></video>`:media(p,p.d[0],p.c,i+1,1);
   document.getElementById('dbody').innerHTML=`<span class="lab" style="color:var(--g)">${esc(p.f)} — ${esc(p.cl)} — ${p.y}</span><h2 class="d" id="dttl">${esc(p.t)}</h2><div class="fields"><div><h3>Contexte</h3><p>${esc(p.ctx)}</p></div><div><h3>Idée</h3><p>${esc(p.idea)}</p></div><div><h3>Réalisation</h3><p>${esc(p.make)}</p></div><div><h3>Mon rôle</h3><p>${esc(p.role)}</p></div><div><h3>Disciplines</h3><div class="chips">${p.d.map(k=>`<span>${esc(DISC[k])}</span>`).join('')}</div></div><div><h3>Livrables</h3><div class="chips">${p.liv.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div></div>${p.prix?`<p class="dprix">★ ${esc(p.prix)}</p>`:''}${p.gal&&p.gal.length?`<div class="gal">${p.gal.map(g=>`<img src="${esc(g)}" alt="${esc(p.t)}" loading="lazy" decoding="async">`).join('')}</div>`:''}`;
+  const en=window.LANG==='en',ti=tt(p.t),url=SITE+'p/'+p.m+'/'+(en?'?lang=en':'');
+  const msg=en?`Hello Mamadou, I saw “${ti}” in your portfolio and I would like to talk about a similar project.`:`Bonjour Mamadou, j’ai vu « ${ti} » dans votre portfolio et j’aimerais vous parler d’un projet similaire.`;
+  document.getElementById('dbody').insertAdjacentHTML('beforeend',`<div class="dcta"><a class="btn wa" href="${esc(waLink(msg))}" target="_blank" rel="noopener">${WA_SVG}<span>Un projet similaire ? Écrivez-moi</span></a><button type="button" class="btn" id="dshare" data-u="${esc(url)}" data-t="${esc(ti)}"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 13v7h14v-7"/></svg><span>Partager ce projet</span></button></div>`);
   pv.classList.remove('on');dlg.showModal();dlg.scrollTop=0;
+  try{history.replaceState(null,'',location.pathname+location.search+'#'+p.m)}catch(e){}
 };
+document.addEventListener('click',async e=>{const b=e.target.closest('#dshare');if(!b)return;const u=b.dataset.u,lab=b.querySelector('span');
+  try{if(navigator.share){await navigator.share({title:b.dataset.t+' — '+CT.nom,url:u});return}await navigator.clipboard.writeText(u);lab.textContent=window.LANG==='en'?'Link copied':'Lien copié'}
+  catch(err){if(err&&err.name==='AbortError')return;lab.textContent=u}});
+{const h=decodeURIComponent(location.hash.slice(1)),k=W.findIndex(p=>p.m===h);if(k>=0)setTimeout(()=>open(k),300)}
+{const b=document.getElementById('casplay'),k=W.findIndex(p=>p.m==='omea');if(b&&k>=0)b.addEventListener('click',()=>open(k))}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)open(+b.dataset.i)});
 document.getElementById('dclose').addEventListener('click',()=>dlg.close());
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
-dlg.addEventListener('close',()=>{document.getElementById('dart').innerHTML=''});
+dlg.addEventListener('close',()=>{document.getElementById('dart').innerHTML='';if(W.some(p=>'#'+p.m===location.hash))try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}});
 /* showreel : lecture dans la fiche plein écran */
 document.getElementById('play').addEventListener('click',e=>{const R=CT.showreel||{};if(!R.film)return;e.preventDefault();
   const da=document.getElementById('dart');da.className='dart vid';
