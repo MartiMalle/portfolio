@@ -636,6 +636,18 @@ addEventListener('keydown',function(e){if(e.key==='Escape')end()},{once:true});
 @keyframes kplay{from{left:0}to{left:100%}}
 @keyframes kdraw{0%{stroke-dashoffset:1}45%,82%{stroke-dashoffset:0}100%{stroke-dashoffset:-1}}
 @keyframes kfill{0%,40%{opacity:0}55%,82%{opacity:1}100%{opacity:0}}
+/* projets réels : film dans la fiche, galerie, distinctions */
+.dart.vid{aspect-ratio:16/9;max-height:78vh;background:#000}
+.dart.vid video{object-fit:contain}
+.dart.vt{aspect-ratio:auto;height:min(80vh,960px);max-height:none}
+.prix{display:inline-block;margin-bottom:12px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font-size:13px;letter-spacing:.02em}
+.dprix{margin:32px 0 0;font-size:18px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;margin-top:44px}
+.gal img{width:100%;height:auto;display:block;border-radius:6px;background:#15161a}
+.star{font-style:normal;color:#9fb6e8}
+.sl>img,.sl>video{left:-9%;width:118%}
+.cap{display:flex;flex-direction:column;align-items:flex-start}
+@media(max-width:700px){.prix{font-size:12px;padding:5px 11px}.gal{gap:8px;margin-top:32px}}
 </style>
 </head>
 <body>
@@ -690,8 +702,8 @@ addEventListener('keydown',function(e){if(e.key==='Escape')end()},{once:true});
   <section class="zoom" id="showreel" aria-label="Showreel">
     <div class="zpin">
       <div class="zf" id="zf"></div>
-      <h2 class="d zt" id="zt"><span data-c="showreelTitre">Showreel 2026</span><small data-c="showreelSousTitre">Deux minutes de film, de 3D, d'animation et d'espaces.</small></h2>
-      <a class="play" id="play" href="https://vimeo.com"><i aria-hidden="true">▶</i><span class="lab">Lancer le showreel</span></a>
+      <h2 class="d zt" id="zt"><span data-c="showreelTitre">Showreel 2026</span><small data-c="showreelSousTitre">Une minute de films, d’animation 2D et 3D, de jumeaux numériques et d’espaces.</small></h2>
+      <a class="play" id="play" href="media/p/showreel/film.mp4"><i aria-hidden="true">▶</i><span class="lab">Lancer le showreel</span></a>
     </div>
   </section>
 
@@ -724,7 +736,7 @@ addEventListener('keydown',function(e){if(e.key==='Escape')end()},{once:true});
 
   <section class="sec gr" id="archive">
     <h2 class="d h2 rv">Tous les projets</h2>
-    <p class="lab" style="color:var(--g);margin:-16px 0 24px">Projets d'exemple, à remplacer par les vôtres</p>
+    <p class="lab" style="color:var(--g);margin:-16px 0 24px">Une sélection de 2006 à aujourd’hui · ★ projet primé</p>
     <div class="flt" id="flt" role="group" aria-label="Filtrer par discipline"></div>
     <div class="arc" id="arc"></div>
   </section>
@@ -800,7 +812,7 @@ addEventListener('keydown',function(e){if(e.key==='Escape')end()},{once:true});
 </main>
 <footer class="ft">
   <span>© 2026 <span data-c="nom">Mamadou Mallé</span> · <span data-c="role">Directeur de création</span></span>
-  <span>Les projets présentés sont des exemples, à remplacer par vos réalisations.</span>
+  <span>Projets réalisés chez McCann Conakry, chez DFA Communication et en indépendant. Marques citées à titre de références.</span>
   <span class="ftm">Motifs : symboles adinkra akan (Côte d'Ivoire, Ghana), bogolan malien, kente et indigo d'Afrique de l'Ouest.</span>
 </footer>
 
@@ -857,9 +869,9 @@ const CT={
     /* bande de portraits sous « À propos » : [image, description] */
     galerie:[['media/vie-salon.webp','Mamadou Mallé debout dans un salon clair, téléphone en main'],['media/vie-energie.webp','Mamadou Mallé souriant sur fond bleu, mains tendues vers l’objectif'],['media/vie-horizon.webp','Mamadou Mallé assis face à la ville au coucher du soleil'],['media/vie-sport.webp','Mamadou Mallé en survêtement bleu marine dans un vestiaire']]},
   showreelTitre:'Showreel 2026',
-  showreelSousTitre:'Film, motion 3D, animation, illustration et espaces.',
-  showreelLien:'https://vimeo.com',          /* à remplacer par le lien de votre showreel */
-  showreel:{img:'',video:''},
+  showreelSousTitre:'Une minute de films, d’animation 2D et 3D, de jumeaux numériques et d’espaces.',
+  showreelLien:'media/p/showreel/film.mp4',
+  showreel:{img:'media/p/showreel/poster.webp',loop:'media/p/showreel/loop.mp4',film:'media/p/showreel/film.mp4'},
   manifeste:'Une idée forte, puis tous les formats pour la faire vivre.',
   manifesteTexte:'Je peux montrer une idée très tôt, la défendre devant le client et la suivre jusqu’à la diffusion : film, image de synthèse, animation, illustration, capture 3D d’un lieu réel ou espace de marque.',
   /* ---- À propos (CV) ---- */
@@ -871,7 +883,7 @@ const CT={
     {poste:'Directeur de création',org:'McCann Conakry · réseau McCann Worldgroup · Guinée',dates:'2018 – aujourd’hui',points:['Je dirige le département création : concepts, direction artistique, textes, production et validation finale des campagnes.','Je présente les recommandations aux clients et je mène les compétitions d’agence.','Je conçois des campagnes 360° (TV, radio, affichage, digital, activation) pour des clients des télécoms, de la banque, des mines, de l’hôtellerie et de la grande consommation.','J’ai intégré l’IA générative au travail du studio, des premières idées jusqu’aux déclinaisons.']},
     {poste:'De graphiste à directeur de création',org:'DFA Communication · Bamako · Mali',dates:'2006 – 2018',roles:[['Directeur de création','2014 – 2018','Direction du studio, recommandations aux clients, production et montage vidéo, motion design, technique des événements.'],['Directeur artistique','2011 – 2014','Responsable du pôle design. Messages et identités visuelles en print, en film et en animation.'],['Graphiste et vidéaste','2006 – 2011','Création graphique 2D et 3D. Montage image et son de spots, reportages et films institutionnels.']]}
   ],
-  distinctions:[['Cristal de Bronze, catégorie Film régional','African Cristal Festival 2018'],['Plusieurs pitchs Orange MEA remportés','Orange Moyen-Orient et Afrique']],
+  distinctions:[['Cristal de Bronze, Film régional','« Guini, une génération » pour Sobragui · African Cristal Festival 2018, Marrakech'],['Shortlist, Film Afrique','« 10 ans d’Orange en Guinée » · African Cristal Festival 2018, Marrakech'],['Plusieurs pitchs Orange MEA remportés','Orange Moyen-Orient et Afrique']],
   /* marques et institutions : [nom, logo]. Ajoutez un logo dans media/logos/ puis une ligne ici. */
   marques:[['Orange','media/logos/orange.webp'],['Société Générale','media/logos/societe-generale.webp'],['Shell','media/logos/shell.webp'],['Total','media/logos/total.webp'],['Canal+','media/logos/canal.webp'],['Huawei','media/logos/huawei.webp'],['Ecobank','media/logos/ecobank.webp'],['Bank of Africa','media/logos/bank-of-africa.webp'],['Radisson Blu','media/logos/radisson-blu.webp'],['Sheraton Grand','media/logos/sheraton-grand.webp'],['Sobragui','media/logos/sobragui.webp'],['SMB','media/logos/smb.webp'],['Free','media/logos/free.webp'],['NSIA Assurances','media/logos/nsia-assurances.webp'],['Air Mali','media/logos/air-mali.webp'],['BIM','media/logos/bim.webp'],['BMS','media/logos/bms.webp'],['TNT Sat Africa','media/logos/tnt-sat-africa.webp'],['Manutention Africaine Mali','media/logos/manutention-africaine-mali.webp'],['EDM','media/logos/edm.webp'],['Aéroports du Mali','media/logos/aeroports-du-mali.webp'],['BSIC','media/logos/bsic.webp'],['SOMAPEP','media/logos/somapep.webp'],['PMU Mali','media/logos/pmu-mali.webp'],['Eau de Coyah','media/logos/eau-de-coyah.webp'],['Akiba Finance','media/logos/akiba-finance.webp'],['Southern Rivers Capital','media/logos/southern-rivers-capital.webp'],['UMS','media/logos/ums.webp'],['Comaguis','media/logos/comaguis.webp'],['FrieslandCampina','media/logos/frieslandcampina.webp'],['Omela','media/logos/omela.webp'],['Star','media/logos/star.webp'],['Fiduxis','media/logos/fiduxis.webp']],
   institutions:[['UNICEF','media/logos/unicef.webp'],['USAID','media/logos/usaid.webp'],['PNUD','media/logos/pnud.webp'],['HCR','media/logos/hcr.webp'],['UNFPA','media/logos/unfpa.webp'],['ONU Femmes','media/logos/onu-femmes.webp'],['Union européenne','media/logos/union-europeenne.webp'],['AFD','media/logos/afd.webp'],['BCEAO','media/logos/bceao.webp'],['UEMOA','media/logos/uemoa.webp'],['Plan International','media/logos/plan-international.webp'],['Save the Children','media/logos/save-the-children.webp'],['PSI Mali','media/logos/psi-mali.webp'],['Keneya Jemu Kan','media/logos/keneya-jemu-kan.webp'],['Institut français','media/logos/institut-francais.webp'],['UIT','media/logos/uit.webp'],['République française','media/logos/republique-francaise.webp'],['URD','media/logos/urd.webp'],['SNV','media/logos/snv.webp'],['Marie Stopes International','media/logos/marie-stopes-international.webp'],['Office du Niger','media/logos/office-du-niger.webp']],
@@ -898,7 +910,7 @@ L(CT);
 /* Disciplines (DI) et projets (W) plus bas : chaque entrée accepte aussi img:'' ou video:''.
    Un projet avec ft:1 apparaît dans la bobine « Créations sélectionnées ». */
 const C={v:'#2c55b0',u:'#0b1d45',k:'#0e0e10',s:'#e9edf5',r:'#c9d6ff',b:'#9fb6e8',w:'#fafafa',o:'#8fb0f0'};
-const DISC={film:'Film',d3:'3D',d2:'Animation 2D',ill:'Illustration',scan:'Jumeau numérique',esp:'Espace'};L(DISC);
+const DISC={film:'Film',d3:'3D',d2:'Animation 2D',ill:'Illustration',scan:'Jumeau numérique',esp:'Espace',cam:'Campagne & identité'};L(DISC);
 const DI=[
   {k:'film',n:'Film & live action',c:'uov',p:'Scénario, storyboard, réalisation, montage, VFX et post-production, du spot TV au format court.',t:'Premiere Pro · After Effects · Final Cut Pro'},
   {k:'d3',n:'3D & CGI',c:'kwu',p:'Animation et modélisation 3D, sculpture, texturing, tracking et rendu.',t:'Cinema 4D · Maya · ZBrush · KeyShot'},
@@ -907,16 +919,30 @@ const DI=[
   {k:'scan',n:'Jumeaux numériques',c:'kwv',p:'Captures photogrammétriques et lidar de lieux, d’objets et de personnes, pour visites virtuelles, VFX et archives.',t:'Photogrammétrie · lidar · Gaussian splatting'},
   {k:'esp',n:'Espaces',c:'ksu',p:'Scénographies de stands, d’agences et d’évènements : concept, plans 3D, signalétique et suivi de chantier.',t:'Plans · rendus 3D · suivi de fabrication'}
 ];L(DI);
+/* Projets. m: dossier dans media/p/ (affiche poster.webp), lp: boucle muette, fm: film, vt: film vertical, g: nombre d'images de galerie, prix: distinction. ft:1 = dans la bobine. */
 const W=[
-  {t:'Lumière de nuit',f:'Film publicitaire 45 s',cl:'Opérateur télécom',y:2026,d:['film','d3'],c:'uov',ft:1,ctx:'Lancer une offre de forfaits nuit auprès des 18 à 30 ans.',idea:'La nuit comme un deuxième jour : une ville qui s’allume quand les autres dorment.',make:'Tournage de nuit en deux jours, ciel et lumières de la ville complétés en 3D.',role:'Concept, réalisation, direction artistique de la 3D.',liv:['Film 45 s','Versions 15 s et 6 s','Key visuals']},
-  {t:'La ville en double',f:'Jumeau numérique interactif',cl:'Promoteur immobilier',y:2025,d:['scan','d3'],c:'kwv',ft:1,ctx:'Faire visiter un siège social avant la fin du chantier.',idea:'Un double numérique exact du bâtiment, explorable sur le web.',make:'Capture photogrammétrique et lidar, nettoyage, mise en lumière et rendu temps réel.',role:'Direction de la capture, direction artistique, supervision 3D.',liv:['Visite interactive','Film 60 s','Plans fixes 4K']},
-  {t:'Petites monnaies',f:'Série animée 6 × 20 s',cl:'Service de paiement mobile',y:2025,d:['d2','ill'],c:'okv',ft:1,ctx:'Expliquer le paiement mobile à des primo-utilisateurs.',idea:'Six histoires du quotidien où une pièce de monnaie prend vie.',make:'Écriture, storyboard, animatique, animation 2D et sound design.',role:'Création, direction artistique, réalisation de l’animation.',liv:['6 épisodes de 20 s','Formats verticaux','Stickers animés']},
-  {t:'Marché des couleurs',f:'Campagne d’affichage illustrée',cl:'Marque de boissons',y:2024,d:['ill'],c:'vko',ctx:'Rafraîchir l’image d’une boisson en affichage urbain.',idea:'Les étals du marché redessinés comme une palette de saveurs.',make:'Illustrations peintes en numérique, déclinées en 4 × 3, abribus et digital.',role:'Illustration, direction artistique.',liv:['Série de 5 affiches','Déclinaisons digitales']},
-  {t:'Pavillon lagune',f:'Stand de salon 120 m²',cl:'Banque',y:2024,d:['esp','d3'],c:'ksu',ft:1,ctx:'Concevoir le stand d’une banque pour un salon professionnel.',idea:'Une lagune intérieure : circulation fluide, îlots de conseil, lumière d’eau.',make:'Plans, rendus 3D, signalétique et suivi de fabrication sur site.',role:'Concept, scénographie, direction artistique.',liv:['Plans et rendus','Signalétique','Suivi de montage']},
-  {t:'Le geste juste',f:'Documentaire de marque 3 min',cl:'Atelier textile',y:2024,d:['film'],c:'svo',ctx:'Raconter le savoir-faire d’un atelier textile.',idea:'Filmer les mains, jamais les visages : le geste comme personnage.',make:'Tournage en lumière naturelle, montage et étalonnage.',role:'Réalisation, cadrage, montage.',liv:['Film 3 min','Portraits photo']},
-  {t:'Atlas',f:'Film produit 3D 30 s',cl:'Marque d’électronique',y:2023,d:['d3'],c:'kwu',ft:1,ctx:'Présenter un téléphone avant que les photos produit existent.',idea:'L’objet comme une planète : chaque face devient un paysage.',make:'Modélisation, look development, animation et rendu 3D.',role:'Concept, direction artistique 3D.',liv:['Film 30 s','Visuels produit','Boucles réseaux sociaux']},
-  {t:'Maison ouverte',f:'Aménagement d’agence',cl:'Réseau d’agences bancaires',y:2023,d:['esp','ill'],c:'uso',ctx:'Moderniser l’accueil d’un réseau d’agences.',idea:'Une agence ouverte comme une maison : un salon plutôt qu’un guichet.',make:'Aménagement, mobilier sur mesure, fresque illustrée et signalétique.',role:'Concept, aménagement, illustration de la fresque.',liv:['Plans','Fresque de 12 m','Charte de signalétique']}
-];L(W);
+  {t:'Guini, une génération',f:'Spot TV 35 s',cl:'Sobragui · Guini',y:2018,d:['film'],c:'uov',ft:1,m:'guini',lp:1,fm:1,prix:'Cristal de Bronze, Film régional · African Cristal Festival 2018',ctx:'Faire de Guini, la boisson gazeuse guinéenne, la marque d’une jeunesse qui s’assume.',idea:'Une journée de plage entre amis où chaque saveur éclate en bulle, jusqu’à la signature « Guini, une génération ».',make:'Tournage sur la côte guinéenne, bulles et fruits ajoutés en post-production, packshot final.',role:'Création au sein de l’équipe McCann Conakry : concept, direction artistique, suivi de la post-production.',liv:['Spot TV 35 s','Version YouTube']},
+  {t:'10 ans d’Orange en Guinée',f:'Film de marque 85 s',cl:'Orange Guinée',y:2017,d:['film'],c:'svo',ft:1,m:'ogc10',lp:1,fm:1,prix:'Shortlist, Film Afrique · African Cristal Festival 2018',ctx:'Fêter dix ans d’Orange en Guinée sans tomber dans le bilan chiffré.',idea:'Raconter ce que le réseau a changé dans des vies ordinaires : un village, une école, une famille.',make:'Tournage en Guinée, prises de vue aériennes, montage et étalonnage.',role:'Création au sein de l’équipe McCann Conakry.',liv:['Film 85 s','Versions TV et digitales']},
+  {t:'OMEA News',f:'Journal vidéo et habillage 3D',cl:'Orange Moyen-Orient et Afrique',y:2026,d:['d3','esp','film'],c:'kwu',ft:1,m:'omea',lp:1,fm:1,g:7,ctx:'Donner aux filiales d’Orange en Afrique et au Moyen-Orient un rendez-vous d’information commun.',idea:'Un vrai journal télévisé de marque : une identité OMEA News, un jingle, des plateaux virtuels et des reportages par pays.',make:'Pistes d’habillage 3D (globe, connexion, loupe), trois plateaux virtuels (minimaliste, afro, high-tech), puis une deuxième édition consacrée à Madagascar.',role:'Direction de création, conception de l’habillage et des plateaux 3D, suivi de la réalisation.',liv:['Jingle et habillage 3D','3 plateaux virtuels','Journal 2e édition, Madagascar (extrait de 70 s)']},
+  {t:'Orange Money et Max it',f:'Spots animés de 20 à 55 s',cl:'Orange Guinée · Orange Money',y:2025,d:['d2','d3'],c:'okv',ft:1,m:'om-anim',lp:1,fm:1,g:4,ctx:'Expliquer vite et clairement des offres qui changent tous les mois : pass internet, paiement marchand, parrainage, jeux.',idea:'Un univers animé reconnaissable, rythmé et très local, qui garde la même voix d’une offre à l’autre.',make:'Huit spots en 2025 et 2026 : Caravane Tabaski, Refonte Pass Nuit, Paiement marchand Djoula, Parrainage Max it, Nouveaux Pass Internet, Quiz Mégawin, Offres Pro, Tombola de fin d’année.',role:'Direction de création, scripts, storyboards et direction de l’animation.',liv:['8 spots TV et digitaux','Montage de 48 s présenté ici','Déclinaisons réseaux sociaux']},
+  {t:'Signature Ambassadeur Orange',f:'Campagne 360°',cl:'Orange Guinée',y:2026,d:['cam'],c:'vko',ft:1,m:'ambassadeur',g:6,ctx:'Associer Orange à des personnalités que les Guinéens suivent déjà, dont l’artiste Saifond et le footballeur Serhou Guirassy.',idea:'Une signature manuscrite comme fil rouge : chaque ambassadeur signe pour la marque.',make:'Carte SIM collector, photo call, kakémonos, écrans, packaging et bannières digitales.',role:'Direction de création et direction artistique de la campagne.',liv:['Carte SIM collector','Photo call 4 × 2 m','Kakémonos et écrans','Packaging']},
+  {t:'Paroles de clients',f:'4 films témoignages de 40 à 60 s',cl:'Orange',y:2020,d:['film'],c:'svo',m:'temoins',lp:1,fm:1,g:4,ctx:'Montrer la place du mobile dans la vie de tous les jours, loin des studios.',idea:'Quatre portraits tournés chez les gens, Bouba, Djouma, Fatoumata et Nabintou, chacun avec son histoire.',make:'Tournage en décors naturels, plans aériens, lumière naturelle, montage et étalonnage.',role:'Direction de création et suivi de la réalisation.',liv:['4 films','Versions TV et réseaux sociaux']},
+  {t:'Siège d’Orange Guinée',f:'Habillage des espaces et rendus 3D',cl:'Orange Guinée',y:2026,d:['esp','d3','ill'],c:'ksu',ft:1,m:'siege',g:8,ctx:'Faire du siège un lieu qui parle de la Guinée et des métiers d’Orange.',idea:'Chaque étage raconte une région ou un métier : « Bienvenue en Basse Guinée », la finance, la performance, la protection des clients.',make:'Fresques murales illustrées, signalétique, rendus 3D du hall d’accueil et de la façade, puis pose sur site.',role:'Concept, direction artistique, illustrations et rendus 3D.',liv:['Fresques par étage','Rendus 3D du hall et de la façade','Signalétique']},
+  {t:'Yéli, visites virtuelles',f:'Jumeaux numériques 3D en 4K',cl:'Yéli',y:2026,d:['scan','film'],c:'kwv',ft:1,m:'yeli',lp:1,fm:1,vt:1,g:4,ctx:'Faire visiter un hôtel, une boutique ou un espace pour enfants à distance, comme si on y était.',idea:'Le lieu réel devient un double numérique que l’on parcourt librement, sur téléphone ou en casque VR.',make:'Capture 3D de plusieurs lieux depuis 2022, plan « maison de poupée », mise en ligne et film de présentation vertical.',role:'Capture, traitement des visites et réalisation du film de présentation.',liv:['Visites virtuelles en ligne','Plans 3D des lieux','Film vertical de 60 s']},
+  {t:'Orange est là',f:'Campagnes d’offres et d’anniversaire',cl:'Orange Guinée',y:2026,d:['cam','ill'],c:'uso',m:'orange-est-la',g:6,ctx:'Faire vivre la signature « Orange est là » d’une offre à l’autre, toute l’année.',idea:'Des visuels simples et chaleureux, très guinéens, où l’offre se lit en une seconde.',make:'Les 18 ans d’Orange en Guinée (affiche et motif), la Promo Forfaits Hajj illustrée, la refonte des forfaits Choco (Malin, Magik, Maxi) et des dépliants d’offres.',role:'Direction de création, direction artistique et illustration.',liv:['Affichage 4 × 3','Digital 1080 × 1920','Dépliants A5','Kakémonos']},
+  {t:'Restaurant Casablanca',f:'Spot 67 s et logo animé 3D',cl:'Restaurant Casablanca',y:2026,d:['film','d3'],c:'uov',ft:1,m:'casablanca',lp:1,fm:1,ctx:'Faire connaître un restaurant marocain et son service de livraison.',idea:'Le geste du cuisinier, la table dressée, puis le livreur qui apporte le Maroc à domicile.',make:'Tournage en salle et en cuisine, gros plans culinaires, animation 3D du logo.',role:'Réalisation, montage et animation 3D du logo.',liv:['Spot 67 s','Logo animé 3D','Formats réseaux sociaux']},
+  {t:'Quand la nuit recule',f:'Film 64 s',cl:'SGG',y:2025,d:['film'],c:'kwu',m:'sgg',lp:1,fm:1,ctx:'Présenter les centrales solaires de Kalinko et de Siguirini.',idea:'Partir de la nuit noire d’un village pour arriver à la lumière : « Quand la nuit recule, tout devient possible ».',make:'Tournage sur les sites, chiffres clés à l’écran (puissance installée, stockage), montage et étalonnage.',role:'Réalisation et direction de création.',liv:['Film 64 s']},
+  {t:'La 4G+ à Conakry',f:'Film 50 s',cl:'Orange Guinée',y:2020,d:['film'],c:'svo',m:'reseau',lp:1,fm:1,ctx:'Annoncer l’extension de la couverture 4G+.',idea:'Suivre ceux qui travaillent loin des bureaux : routes, chantiers, collines.',make:'Tournage en extérieur, plans au drone, montage.',role:'Direction de création et réalisation.',liv:['Film 50 s']},
+  {t:'Danastrol',f:'Spot 3D 48 s',cl:'Danastrol',y:2023,d:['d3','d2'],c:'kwu',m:'danastrol',lp:1,fm:1,ctx:'Lancer une gamme de lubrifiants auprès des automobilistes et des garagistes.',idea:'Entrer dans le moteur : pistons, huile et protection montrés en 3D, puis le produit au travail, de la voiture à l’engin de chantier.',make:'Animation 3D de la voiture, du moteur et de l’huile, mêlée à des images réelles, gamme en 5, 20 et 208 litres.',role:'Direction artistique 3D et animation.',liv:['Spot 48 s','Visuels produit']},
+  {t:'Coyah, supporter du Syli',f:'Spot TV 30 s',cl:'Eau minérale Coyah',y:2019,d:['film'],c:'uov',m:'coyah',lp:1,fm:1,ctx:'Associer l’eau Coyah au soutien de l’équipe nationale, le Syli national.',idea:'Un père, son fils, un ballon et un terrain de quartier : la passion se transmet.',make:'Tournage en extérieur, packshot ballon et bouteilles.',role:'Création et réalisation.',liv:['Spot TV 30 s']},
+  {t:'BibiChic',f:'Publicités verticales pour réseaux sociaux',cl:'BibiChic',y:2026,d:['film'],c:'vko',m:'bibichic',fm:1,vt:1,g:3,ctx:'Vendre en ligne des culottes menstruelles lavables, un produit encore nouveau pour beaucoup.',idea:'Partir de la gêne du quotidien, « Ce n’était pas toi », puis montrer la solution et la liberté retrouvée.',make:'Deux formats 9:16 de 25 et 84 s, textes à l’écran, commande directe sur WhatsApp.',role:'Concept, écriture et réalisation.',liv:['2 spots verticaux','Déclinaisons réseaux sociaux']},
+  {t:'Guimi d’or',f:'Identité de marque',cl:'Guimi d’or',y:2022,d:['cam'],c:'okv',m:'guimi',g:6,ctx:'Créer de zéro l’identité de la marque Guimi d’or.',idea:'Un G coiffé d’une toque, chaleureux et gourmand, en brun et or.',make:'Logo, palette, puis déclinaisons : enseigne, tenues, sacs, casquettes, mugs.',role:'Création de l’identité et direction artistique.',liv:['Logo','Palette de couleurs','Maquettes de déclinaisons']},
+  {t:'Cabinet AOD Avocats',f:'Aménagement intérieur',cl:'AOD Avocats',y:2026,d:['esp'],c:'ksu',m:'aod',g:4,ctx:'Repenser l’accueil et les salles de réunion d’un cabinet d’avocats.',idea:'Bois clair, bleu profond et art africain contemporain : sérieux, mais chaleureux.',make:'Plans d’aménagement, puis rendus photoréalistes produits avec l’IA (Nano Banana) pour valider l’ambiance avant les travaux.',role:'Concept d’aménagement et direction des rendus.',liv:['Rendus de l’accueil, du salon, de la salle de réunion et des bureaux']},
+  {t:'Boutiques de téléphonie',f:'Concepts d’espaces commerciaux',cl:'Distribution téléphonie',y:2021,d:['esp','d3'],c:'ksu',m:'boutiques',g:4,ctx:'Concevoir des points de vente et un lounge où l’on teste les produits.',idea:'Des îlots de démonstration ouverts, des couleurs vives, la marque visible de loin.',make:'Modélisation et rendus 3D des boutiques, du mobilier et de la signalétique.',role:'Conception des espaces et rendus 3D.',liv:['Rendus 3D','Plans de mobilier']},
+  {t:'Prévention santé',f:'Série d’illustrations',cl:'MEMISA',y:2021,d:['ill'],c:'vko',m:'memisa',g:4,ctx:'Sensibiliser aux gestes barrières dans les centres de santé et les communautés.',idea:'Des personnages proches du public, dessinés à la main, qui montrent les bons gestes.',make:'Une vingtaine d’illustrations numériques pour des supports imprimés et digitaux.',role:'Illustration et direction artistique.',liv:['Une vingtaine d’illustrations','Affiches et supports de formation']},
+  {t:'Viande séchée et Yadi',f:'Affiches et logo',cl:'Marques alimentaires',y:2021,d:['cam'],c:'uso',m:'packaging',g:3,ctx:'Donner de l’appétit et du caractère à de petites marques alimentaires.',idea:'Rouge, bois et gros titres pour la viande séchée ; un logo rond et gourmand pour Yadi.',make:'Affiches produit, mise en scène du packaging, création du logo.',role:'Direction artistique et graphisme.',liv:['Série d’affiches','Logo Yadi']},
+  {t:'Les années Bamako',f:'Films, publicités et animations, 2006 – 2018',cl:'DFA Communication',y:2018,d:['film','d2'],c:'svo',m:'mali',fm:1,g:3,ctx:'Douze ans de production à Bamako, de graphiste à directeur de création.',idea:'Tout faire en interne : écrire, tourner, monter, animer, habiller.',make:'Des dizaines de films et d’animations pour Orange Mali, Total, Ecobank, Samsung, le HCR, l’Union européenne, les Douanes maliennes, l’Afrobasket 2011 et les Orange Awards.',role:'Graphiste, puis directeur artistique et directeur de création.',liv:['Spots TV','Films institutionnels','Génériques et habillages','Animations 2D']}
+].map(p=>{if(!p.m)return p;const b=`media/p/${p.m}/`;return {...p,img:b+'poster.webp',imgm:b+'poster-m.webp',loop:p.lp?b+'loop.mp4':'',film:p.fm?b+'film.mp4':'',gal:Array.from({length:p.g||0},(_,i)=>`${b}g${i+1}.webp`)}});L(W);
 const esc=v=>String(v).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 let uid=0;
 /* ---------- visuels 3D animés des projets (CSS 3D, unités relatives au cadre) ---------- */
@@ -1023,7 +1049,8 @@ const art3=(k,cs,seed=1)=>{
   const bg=`radial-gradient(ellipse at 50% 38%,${ha(P.hi,.22)} 0,transparent 55%),radial-gradient(ellipse at 50% 110%,${ha(P.mid,.35)},transparent 60%),linear-gradient(180deg,${mix(base,'#000000',.35)},#03060d)`;
   return `<div class="a3" aria-hidden="true"><div class="kbg" style="background:${bg}"></div>${S.back||''}<div class="kvp"><b class="kst ${S.anim}">${S.stage}</b></div>${S.over||''}<div class="kvg"></div></div>`;
 };
-const media=(o,k,c,seed)=>o&&o.video?`<video src="${esc(o.video)}" muted loop autoplay playsinline></video>`:o&&o.img?`<img src="${esc(o.img)}" alt="" loading="lazy">`:art3(k,c,seed);
+const still=o=>`<img src="${esc(o.img)}"${o.imgm?` srcset="${esc(o.imgm)} 800w, ${esc(o.img)} 1600w" sizes="(max-width:700px) 100vw, 80vw"`:''} alt="" loading="lazy" decoding="async">`;
+const media=(o,k,c,seed,fixe)=>o&&o.loop&&!fixe?`<video data-lp src="${esc(o.loop)}" poster="${esc(o.imgm||o.img||'')}" muted loop playsinline preload="none" aria-hidden="true"></video>`:o&&o.img?still(o):art3(k,c,seed);
 const ICO={
   film:'<rect x="6" y="24" width="36" height="26" rx="3" pathLength="1"/><path d="M42 32l16-8v26l-16-8" pathLength="1"/><circle cx="15" cy="14" r="7" pathLength="1"/><circle cx="32" cy="14" r="7" pathLength="1"/>',
   d3:'<path d="M32 6l24 13v26L32 58 8 45V19z" pathLength="1"/><path d="M8 19l24 13 24-13M32 32v26" pathLength="1"/>',
@@ -1070,7 +1097,7 @@ const tags=p=>p.d.map(k=>DISC[k]).join(' · ');
 /* bobine */
 const FT=W.map((p,i)=>({...p,i})).filter(p=>p.ft);
 const track=document.getElementById('track');
-track.innerHTML=FT.map(p=>`<article class="sl">${media(p,p.d[0],p.c,p.i+1)}<div class="cap"><span class="lab">${esc(tags(p))} — ${esc(p.cl)}</span><h3 class="d">${esc(p.t)}</h3><button type="button" class="go lab" data-i="${p.i}">Voir le projet <span aria-hidden="true">→</span></button></div></article>`).join('');
+track.innerHTML=FT.map(p=>`<article class="sl">${media(p,p.d[0],p.c,p.i+1)}<div class="cap">${p.prix?`<span class="prix">★ ${esc(p.prix)}</span>`:''}<span class="lab">${esc(tags(p))} — ${esc(p.cl)}</span><h3 class="d">${esc(p.t)}</h3><button type="button" class="go lab" data-i="${p.i}">Voir le projet <span aria-hidden="true">→</span></button></div></article>`).join('');
 const reel=document.getElementById('reel'),pin=document.getElementById('pin'),prog=document.getElementById('prog');
 const slides=[...track.children];
 const mq=matchMedia('(max-width:700px)');
@@ -1175,7 +1202,7 @@ const flt=document.getElementById('flt'),arc=document.getElementById('arc');
 const drawF=()=>{flt.innerHTML=FL.map(([k,n])=>`<button type="button" data-k="${k}" aria-pressed="${k===fk}">${esc(n)}</button>`).join('')};
 const drawA=()=>{
   const L=W.map((p,i)=>({...p,i})).filter(p=>fk==='all'||p.d.includes(fk));
-  arc.innerHTML=L.length?L.map((p,j)=>`<button type="button" class="it" data-i="${p.i}" style="--n:${j}"><span class="y">${p.y}</span><span class="d">${esc(p.t)}</span><span class="m c">${esc(p.cl)}</span><span class="m">${esc(tags(p))}</span><span aria-hidden="true">→</span></button>`).join(''):'<p class="empty">Aucun projet dans cette discipline pour l’instant.</p>';
+  arc.innerHTML=L.length?L.map((p,j)=>`<button type="button" class="it" data-i="${p.i}" style="--n:${j}"><span class="y">${p.y}</span><span class="d">${esc(p.t)}${p.prix?' <i class="star" title="Primé">★</i>':''}</span><span class="m c">${esc(p.cl)}</span><span class="m">${esc(tags(p))}</span><span aria-hidden="true">→</span></button>`).join(''):'<p class="empty">Aucun projet dans cette discipline pour l’instant.</p>';
 };
 flt.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fk=b.dataset.k;drawF();drawA()});
 drawF();drawA();
@@ -1183,7 +1210,7 @@ drawF();drawA();
 /* aperçu qui suit le curseur */
 const pv=document.getElementById('pv');let pvI=-1;
 if(matchMedia('(hover:hover)').matches){
-  arc.addEventListener('pointermove',e=>{const b=e.target.closest('.it');if(!b){pv.classList.remove('on');return}const i=+b.dataset.i;if(i!==pvI){pvI=i;pv.innerHTML=media(W[i],W[i].d[0],W[i].c,i+1)}pv.style.left=e.clientX+'px';pv.style.top=e.clientY+'px';pv.classList.add('on')});
+  arc.addEventListener('pointermove',e=>{const b=e.target.closest('.it');if(!b){pv.classList.remove('on');return}const i=+b.dataset.i;if(i!==pvI){pvI=i;pv.innerHTML=media(W[i],W[i].d[0],W[i].c,i+1,1)}pv.style.left=e.clientX+'px';pv.style.top=e.clientY+'px';pv.classList.add('on')});
   arc.addEventListener('pointerleave',()=>pv.classList.remove('on'));
 }
 
@@ -1191,13 +1218,27 @@ if(matchMedia('(hover:hover)').matches){
 const dlg=document.getElementById('dlg');
 const open=i=>{
   const p=W[i];
-  document.getElementById('dart').innerHTML=media(p,p.d[0],p.c,i+1);
-  document.getElementById('dbody').innerHTML=`<span class="lab" style="color:var(--g)">${esc(p.f)} — ${esc(p.cl)} — ${p.y}</span><h2 class="d" id="dttl">${esc(p.t)}</h2><div class="fields"><div><h3>Contexte</h3><p>${esc(p.ctx)}</p></div><div><h3>Idée</h3><p>${esc(p.idea)}</p></div><div><h3>Réalisation</h3><p>${esc(p.make)}</p></div><div><h3>Mon rôle</h3><p>${esc(p.role)}</p></div><div><h3>Disciplines</h3><div class="chips">${p.d.map(k=>`<span>${esc(DISC[k])}</span>`).join('')}</div></div><div><h3>Livrables</h3><div class="chips">${p.liv.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div></div>`;
+  const da=document.getElementById('dart');
+  da.className='dart'+(p.film?' vid':'')+(p.vt?' vt':'');
+  da.innerHTML=p.film?`<video src="${esc(p.film)}" poster="${esc(p.vt?`media/p/${p.m}/fposter.webp`:p.img)}" controls playsinline preload="metadata"></video>`:media(p,p.d[0],p.c,i+1,1);
+  document.getElementById('dbody').innerHTML=`<span class="lab" style="color:var(--g)">${esc(p.f)} — ${esc(p.cl)} — ${p.y}</span><h2 class="d" id="dttl">${esc(p.t)}</h2><div class="fields"><div><h3>Contexte</h3><p>${esc(p.ctx)}</p></div><div><h3>Idée</h3><p>${esc(p.idea)}</p></div><div><h3>Réalisation</h3><p>${esc(p.make)}</p></div><div><h3>Mon rôle</h3><p>${esc(p.role)}</p></div><div><h3>Disciplines</h3><div class="chips">${p.d.map(k=>`<span>${esc(DISC[k])}</span>`).join('')}</div></div><div><h3>Livrables</h3><div class="chips">${p.liv.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div></div>${p.prix?`<p class="dprix">★ ${esc(p.prix)}</p>`:''}${p.gal&&p.gal.length?`<div class="gal">${p.gal.map(g=>`<img src="${esc(g)}" alt="${esc(p.t)}" loading="lazy" decoding="async">`).join('')}</div>`:''}`;
   pv.classList.remove('on');dlg.showModal();dlg.scrollTop=0;
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)open(+b.dataset.i)});
 document.getElementById('dclose').addEventListener('click',()=>dlg.close());
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+dlg.addEventListener('close',()=>{document.getElementById('dart').innerHTML=''});
+/* showreel : lecture dans la fiche plein écran */
+document.getElementById('play').addEventListener('click',e=>{const R=CT.showreel||{};if(!R.film)return;e.preventDefault();
+  const da=document.getElementById('dart');da.className='dart vid';
+  da.innerHTML=`<video src="${esc(R.film)}" poster="${esc(R.img||'')}" controls autoplay playsinline></video>`;
+  document.getElementById('dbody').innerHTML=`<span class="lab" style="color:var(--g)">${esc(CT.nom)} — ${esc(CT.role)}</span><h2 class="d" id="dttl">${esc(CT.showreelTitre)}</h2><p class="lead">${esc(CT.showreelSousTitre)}</p>`;
+  pv.classList.remove('on');dlg.showModal();dlg.scrollTop=0});
+/* boucles vidéo muettes : chargées et lues seulement quand elles sont à l'écran */
+{const sd=navigator.connection&&navigator.connection.saveData;
+  if(!rm&&!sd&&'IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.preload='auto';const pr=v.play();if(pr)pr.catch(()=>{})}else v.pause()}),{rootMargin:'150px'});
+    document.querySelectorAll('video[data-lp]').forEach(v=>io.observe(v))}}
 
 /* timecode du viseur */
 {
