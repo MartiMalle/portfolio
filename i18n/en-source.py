@@ -516,6 +516,7 @@ EN = {
     "Voir l’extrait de 70 s": "Watch the 70-second excerpt",
     "Un projet similaire ? Écrivez-moi": "A similar project? Message me",
     "Partager ce projet": "Share this project",
+    "African Cristal Festival 2018": "African Cristal Festival 2018",
 }
 
 # Textes qui contiennent un nombre variable : [motif, remplacement]
