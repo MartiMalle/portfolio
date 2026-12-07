@@ -41,16 +41,16 @@ def page(lang):
     nat = next((b for a, b in CT["faits"] if a == "Nationalité"), "")
     return f"""<!DOCTYPE html><html lang="{lang}"><head><meta charset="utf-8"><title>CV — {html.escape(CT['nom'])}</title>
 <style>
-@page{{size:A4;margin:11mm 14mm}}
+@page{{size:A4;margin:10mm 14mm}}
 *{{box-sizing:border-box}}body{{margin:0;font:9.2pt/1.38 "Helvetica Neue",Helvetica,Arial,sans-serif;color:#16181d}}
 header{{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #0b1d45;padding-bottom:9pt;margin-bottom:12pt}}
 h1{{margin:0;font-size:26pt;font-weight:300;letter-spacing:-.01em;color:#0b1d45}}h1 b{{font-weight:700}}
 .role0{{font-size:12.5pt;font-weight:300;color:#13306b;margin-top:2pt}}.tits{{font-size:8.3pt;color:#555;margin-top:3pt}}
 .ct{{text-align:right;font-size:8.6pt;line-height:1.55;color:#333}}.ct a{{color:#13306b;text-decoration:none}}
 .grid{{display:grid;grid-template-columns:1fr 62mm;gap:9mm}}
-h2{{font-size:8pt;letter-spacing:.14em;text-transform:uppercase;color:#13306b;margin:11pt 0 4pt;padding-bottom:3pt;border-bottom:1px solid #c9d6ff}}
+h2{{font-size:8pt;letter-spacing:.14em;text-transform:uppercase;color:#13306b;margin:9pt 0 4pt;padding-bottom:3pt;border-bottom:1px solid #c9d6ff}}
 h2:first-child{{margin-top:0}}p{{margin:0 0 5pt}}
-.job{{margin-bottom:9pt;break-inside:avoid}}.jh{{display:flex;justify-content:space-between;gap:8pt}}.jh h3{{margin:0;font-size:10.5pt}}.jh span{{color:#555;white-space:nowrap}}
+.job{{margin-bottom:7pt;break-inside:avoid}}.jh{{display:flex;justify-content:space-between;gap:8pt}}.jh h3{{margin:0;font-size:10.5pt}}.jh span{{color:#555;white-space:nowrap}}
 .org{{color:#13306b;margin:1pt 0 3pt}}ul{{margin:0;padding-left:12pt}}li{{margin-bottom:2pt}}
 .role{{margin:4pt 0 0}}.role span{{color:#555}}.role p{{margin:1pt 0 0}}
 .kv{{margin-bottom:4pt}}.kv b{{display:block;font-size:9pt}}.kv span{{color:#444}}
