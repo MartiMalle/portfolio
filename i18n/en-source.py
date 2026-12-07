@@ -486,6 +486,7 @@ EN = {
     "« 10 ans d’Orange en Guinée » · African Cristal Festival 2018, Marrakech": "“10 years of Orange in Guinea” · African Cristal Festival 2018, Marrakech",
     "Une minute de films, d’animation 2D et 3D, de jumeaux numériques et d’espaces.": "One minute of films, 2D and 3D animation, digital twins and spaces.",
     "Primé": "Award-winning",
+    "Une sélection de 2006 à aujourd’hui": "A selection from 2006 to today",
 }
 
 # Textes qui contiennent un nombre variable : [motif, remplacement]

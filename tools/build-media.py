@@ -97,8 +97,6 @@ J = 'Jumeaux numériques/'
 G = 'Graphisme/'
 B = 'Book/AU/'
 P = {
-    'guini': dict(film=('Krystal Festival/Essai/Spot Guini Youtube.mp4', 0, None), loop=('Krystal Festival/Essai/Spot Guini Youtube.mp4', 9), poster=('v', 'Krystal Festival/Essai/Spot Guini Youtube.mp4', 11)),
-    'ogc10': dict(film=('Krystal Festival/Essai/OGC 10 ANS | Film HI.mov', 0, None), loop=('Krystal Festival/Essai/OGC 10 ANS | Film HI.mov', 24), poster=('v', 'Krystal Festival/Essai/OGC 10 ANS | Film HI.mov', 27)),
     'omea': dict(film=(F + 'JOURNAL OMEA 2eme EDITION MADAGASCAR version courte 29 03 26.mp4', 0, 70), loop=('3D & CGI/JOURNAL OMEA Concept Globe.m4v', 0, 5),
                  poster=('i', 'Espaces/Plateau 3 OMEA Hight Tech A.jpg'),
                  gal=['Espaces/Plateau 3 OMEA Hight Tech A.jpg', 'Espaces/Plateau 2 AFRO OMEA.jpg', 'Espaces/Plateau 1 OMEA minimaliste B.jpg', 'Espaces/Plateau OMEA NEWS.png', 'Espaces/Plateau 3 Hight Tech OMEA B.jpg'],
@@ -144,12 +142,12 @@ P = {
                  galv=[(B + 'Anim Générique Orange Awards.mov', 3), (B + 'Bilboard Afrobasket 2011 (version ORTM).mov', 9.8), (B + 'GENERIQUE TNT SAT AFRICA HD2.mp4', 6)]),
 }
 
-SHOWREEL = [('Krystal Festival/Essai/Spot Guini Youtube.mp4', 8, 4), (A + 'Spot Caravane Tabaski OM.mp4', 2, 3.5), ('3D & CGI/Jingle Intro.mp4', 0.5, 4),
-            ('Krystal Festival/Essai/OGC 10 ANS | Film HI.mov', 24, 4), (F + 'Spot Resto Casablanca.mp4', 14, 3.5), (A + 'Spot DANASTROL.mp4', 10, 3.5),
+SHOWREEL = [(F + 'Spot Resto Casablanca.mp4', 40, 4), (A + 'Spot Caravane Tabaski OM.mp4', 2, 3.5), ('3D & CGI/Jingle Intro.mp4', 0.5, 4),
+            (F + 'SGG FInal PAD.mov', 40, 4), (F + 'Spot Resto Casablanca.mp4', 14, 3.5), (A + 'Spot DANASTROL.mp4', 10, 3.5),
             (F + 'spot testimonial Bouba valid.mp4', 4, 3.5), (J + 'RPReplay_Final1697541244.mov', 20, 3.5), (F + 'SGG FInal PAD.mov', 18, 3.5),
             (A + 'Spot Refonte Pass Nuit 25 09 26.mp4', 3, 3.5), (F + 'Spot TV Coyah 26 06 19.mp4', 1, 3.5), ('3D & CGI/JOURNAL OMEA Concept Globe.m4v', 0, 3.5),
             (F + 'Film couverture réseau.mp4', 2, 3.5), (F + 'spot testimonial Djouma valid.mp4', 6, 3.5), (A + 'Spot TV MEGAWIN 2025.m4v', 6, 3.5),
-            ('3D & CGI/Anim LOGO Casa 1.mp4', 0, 4), ('Krystal Festival/Essai/Spot Guini Youtube.mp4', 29, 5)]
+            ('3D & CGI/Anim LOGO Casa 1.mp4', 0, 4), (F + 'spot testimonial Fatoumata valid.mp4', 30, 4), ('3D & CGI/FINAL COMP.mp4', 4, 5)]
 
 
 def build(name, spec):
