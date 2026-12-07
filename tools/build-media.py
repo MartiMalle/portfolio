@@ -25,8 +25,56 @@ def run(args):
         raise RuntimeError(r.stderr.strip()[-600:])
 
 
+NAVY = (11, 29, 69)
+KEY = 'Illustrations/Prez desin Mallé.key'
+
+
+def kd(*names):
+    """Chemins d'images rangées dans le Keynote « Prez desin Mallé » (dossier Data de l'archive)."""
+    return [f'{KEY}#Data/{n}' for n in names]
+
+
+def img(src):
+    """Ouvre une image du dossier Portfolio, ou une image rangée dans un Keynote (« fichier.key#chemin »)."""
+    if '#' not in src:
+        return Image.open(SRC / src)
+    arch, member = src.split('#', 1)
+    import io, zipfile
+    with zipfile.ZipFile(SRC / arch) as z:
+        im = Image.open(io.BytesIO(z.read(member)))
+        im.load()
+    return im
+
+
+def flat(im):
+    """Image sans transparence : les zones transparentes prennent le bleu marine du site."""
+    if im.mode in ('RGBA', 'LA', 'P'):
+        im = im.convert('RGBA')
+        bg = Image.new('RGB', im.size, NAVY)
+        bg.paste(im, mask=im.getchannel('A'))
+        return bg
+    return im.convert('RGB')
+
+
+def duo(a, b, w=POSTER_W, h=900, pad=60):
+    """Deux images verticales côte à côte, centrées sur fond bleu marine (affiche 16:9)."""
+    canvas = Image.new('RGB', (w, h), NAVY)
+    ims = []
+    for src in (a, b):
+        im = img(src).convert('RGBA')
+        im = im.crop(im.getchannel('A').getbbox())  # même hauteur visible pour les deux images
+        th = h - 2 * pad
+        ims.append(im.resize((round(im.width * th / im.height), th), Image.LANCZOS))
+    gap = max(pad, (w - 2 * pad - sum(i.width for i in ims)) // 6)
+    x = (w - sum(i.width for i in ims) - gap) // 2
+    for im in ims:
+        canvas.paste(im, (x, pad), im)
+        x += im.width + gap
+    return canvas
+
+
 def webp(im, dst, width, q=76):
-    im = im.convert('RGB')
+    im = flat(im)
     if im.width > width:
         im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
     im.save(dst, 'WEBP', quality=q, method=6)
@@ -134,7 +182,23 @@ P = {
     'boutiques': dict(poster=('i', 'Espaces/Capture d’écran 2021-09-27 à 22.00.12.png'),
                       gal=['Espaces/Capture d’écran 2021-10-03 à 20.34.29.png', 'Espaces/Capture d’écran 2021-09-12 à 22.34.29.png', 'Espaces/Capture d’écran 2021-10-02 à 23.18.32.png', 'Espaces/Capture d’écran 2021-01-03 à 16.30.25.png']),
     'memisa': dict(poster=('i', 'Illustrations/PAD MEMISA FMG/Im 1 copie.jpg'),
-                   gal=['Illustrations/PAD MEMISA FMG/im 6 copie.jpg', 'Illustrations/PAD MEMISA FMG/im 10 copie.jpg', 'Illustrations/PAD MEMISA FMG/im 14 copie.jpg', 'Illustrations/PAD MEMISA FMG/im 17 copie.jpg']),
+                   gal=[f'Illustrations/PAD MEMISA FMG/im {n} copie.jpg' for n in range(2, 20)]),  # les 18 autres planches de la BD
+    'bd-sensib': dict(poster=('duo', *kd('IMG_5177-10903.jpeg', 'IMG_5181-10870.jpeg')),
+                      gal=kd('IMG_5177-10903.jpeg', 'IMG_5178-10896.jpeg', 'IMG_5179-10881.jpeg', 'IMG_5180-10875.jpeg',
+                             'IMG_5181-10870.jpeg', 'IMG_5176-10908.jpeg')),
+    'ill-realistes': dict(poster=('i', *kd('IMG_5146-10644.jpeg')),
+                          gal=kd('IMG_5146-10644.jpeg', 'IMG_5148-10669.jpeg', 'IMG_5149-10653.jpeg', 'IMG_5141-10617.jpeg',
+                                 'IMG_5142-10612.jpeg', 'IMG_5143-10622.jpeg', 'IMG_5145-10845.jpeg', 'IMG_5151-10953.jpeg',
+                                 'IMG_5150-10678.jpeg', 'IMG_5159-10688.jpeg', 'IMG_5167-10706.jpeg', 'IMG_5168-10701.jpeg',
+                                 'IMG_5166-10739.jpeg', 'IMG_5160-10785.jpeg', 'IMG_5161-10795.jpeg', 'IMG_5162-10816.jpeg',
+                                 'IMG_5165-10717.jpeg', 'IMG_5170-10747.jpeg', 'IMG_5169-10696.jpeg', 'IMG_5163-10830.jpeg',
+                                 'IMG_5164-10823.jpeg')),
+    'personnages': dict(poster=('duo', *kd('IMG_5156-10936.jpeg', 'IMG_5158-10925.jpeg')),
+                        gal=kd('IMG_5156-10936.jpeg', 'IMG_5158-10925.jpeg', 'IMG_5144-10853.jpeg', 'IMG_5152-10975.jpeg',
+                               'IMG_5153-11003.jpeg', 'IMG_5154-10968.jpeg', 'IMG_5155-10983.jpeg', 'IMG_5173-10773.jpeg',
+                               'IMG_5174-10764.jpeg', 'IMG_5175-10756.jpeg')),
+    'caricatures': dict(poster=('duo', 'Illustrations/Caricature 2D.png', 'Illustrations/Caricature 3D.png'),
+                        gal=['Illustrations/Caricature 2D.png', 'Illustrations/Caricature 3D.png']),
     'mali': dict(poster=('v', B + 'Total excellium long version finale (1280 x 720)-MPEG-4 .mp4', 20.6),
                  montage=[(B + 'Total excellium long version finale (1280 x 720)-MPEG-4 .mp4', 18, 5), (B + 'Anim Générique Orange Awards.mov', 1, 5),
                           (B + 'Bilboard Afrobasket 2011 (version ORTM).mov', 7, 5), (B + 'Samsung Galaxy Note 3 fr.mov', 8, 5),
@@ -150,12 +214,32 @@ SHOWREEL = [(F + 'Spot Resto Casablanca.mp4', 40, 4), (A + 'Spot Refonte Pass Nu
             ('3D & CGI/Anim LOGO Casa 1.mp4', 0, 4), (F + 'spot testimonial Fatoumata valid.mp4', 30, 4), ('3D & CGI/FINAL COMP.mp4', 4, 5)]
 
 
+MUSIC = 'Showreel/Showeel  2D et 3D M Agency 2021.mp4'  # musique du réel 2D et 3D M Agency, posée sous le showreel
+
+
+def duration(src):
+    r = subprocess.run([FF.replace('ffmpeg', 'ffprobe'), '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(src)],
+                       capture_output=True, text=True, check=True)
+    return float(r.stdout.strip())
+
+
+def score(video, music, fade_out=2.5):
+    """Remplace le son de la vidéo par le début de la musique, avec fondus et volume harmonisé."""
+    t = duration(video)
+    tmp = video.with_suffix('.tmp.mp4')
+    run(['-i', str(video), '-t', str(t), '-i', str(music), '-map', '0:v:0', '-map', '1:a:0', '-c:v', 'copy',
+         '-af', f'afade=t=in:st=0:d=0.3,afade=t=out:st={t - fade_out:.2f}:d={fade_out},loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000',
+         '-c:a', 'aac', '-b:a', '128k', '-ac', '2', '-shortest', '-movflags', '+faststart', str(tmp)])
+    tmp.replace(video)
+
+
 def build(name, spec):
     d = OUT / name
     d.mkdir(parents=True, exist_ok=True)
     if 'poster' in spec and not (d / 'poster.webp').exists():
         kind, src, *t = spec['poster']
-        poster(d, frame(SRC / src, t[0]) if kind == 'v' else Image.open(SRC / src))
+        im = frame(SRC / src, t[0]) if kind == 'v' else duo(src, t[0]) if kind == 'duo' else img(src)
+        poster(d, im)
     if 'film' in spec and not (d / 'film.mp4').exists():
         src, ss, t, *wh = spec['film']
         film(SRC / src, d / 'film.mp4', ss, t, *(wh or [1280, 720]))
@@ -170,7 +254,7 @@ def build(name, spec):
     for src in spec.get('gal', []):
         n += 1
         if not (d / f'g{n}.webp').exists():
-            webp(Image.open(SRC / src), d / f'g{n}.webp', GAL_W)
+            webp(img(src), d / f'g{n}.webp', GAL_W)
     for src, t in spec.get('galv', []):
         n += 1
         if not (d / f'g{n}.webp').exists():
@@ -179,7 +263,7 @@ def build(name, spec):
 
 
 if __name__ == '__main__':
-    names = sys.argv[1:] or [*P, 'showreel']
+    names = [a for a in sys.argv[1:] if not a.startswith('--')] or [*P, 'showreel']
     for nm in names:
         try:
             if nm == 'showreel':
@@ -187,6 +271,9 @@ if __name__ == '__main__':
                 d.mkdir(parents=True, exist_ok=True)
                 if not (d / 'film.mp4').exists():
                     montage(SHOWREEL, d / 'film.mp4')
+                    score(d / 'film.mp4', SRC / MUSIC)
+                elif '--musique' in sys.argv:
+                    score(d / 'film.mp4', SRC / MUSIC)
                 if not (d / 'loop.mp4').exists():
                     loop(d / 'film.mp4', d / 'loop.mp4', 0, 22)
                 if not (d / 'poster.webp').exists():

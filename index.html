@@ -34,7 +34,7 @@ try{s=localStorage.getItem('lang')}catch(e){}
 var l=q||s||((navigator.language||'fr').toLowerCase().indexOf('fr')===0?'fr':'en');if(l!=='en')l='fr';
 if(q){try{localStorage.setItem('lang',l)}catch(e){}}
 window.LANG=l;document.documentElement.lang=l;
-if(l==='en')document.write('<script src="i18n/en.js"><\/script>');})();
+if(l==='en')document.write('<script src="i18n/en.js?v=0e2129ff"><\/script>');})();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -408,79 +408,6 @@ html.cc,html.cc *{cursor:none!important}
 </style>
 
 <style>
-/* ---------- clap d'ouverture ---------- */
-.clap-ov{display:none}
-html.clap .clap-ov{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;cursor:pointer;perspective:1400px;background:radial-gradient(ellipse at 50% 45%,#1b1b1f 0,#0a0a0a 55%,#040404 100%);animation:ovfade .6s 2.3s ease forwards}
-html.intro{overflow:hidden}
-html.intro .hero *,html.intro .hd,html.intro .hd *{animation-play-state:paused!important}
-.clap-ov::after{content:"";position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;animation:flash 3s linear forwards}
-@keyframes ovfade{to{opacity:0;visibility:hidden}}
-@keyframes flash{0%,47.2%{opacity:0}47.8%{opacity:.3}58%,100%{opacity:0}}
-/* entrée en zoom, puis sortie du cadre */
-.slate{width:min(620px,88vw);transform-style:preserve-3d;transform-origin:50% 60%;will-change:transform,filter;animation:slmove 3s linear forwards}
-@keyframes slmove{
- 0%{opacity:0;transform:translate3d(0,8vh,0) scale(.2) rotateX(30deg) rotateZ(-10deg);filter:blur(12px) drop-shadow(0 10px 10px rgba(0,0,0,.4));animation-timing-function:cubic-bezier(.16,1,.3,1)}
- 28%{opacity:1;transform:translate3d(0,0,0) scale(1.035) rotateX(-2deg) rotateZ(1deg);filter:blur(0) drop-shadow(0 34px 40px rgba(0,0,0,.65));animation-timing-function:cubic-bezier(.4,0,.2,1)}
- 37%{transform:translate3d(0,0,0) scale(1) rotateX(0) rotateZ(0);filter:blur(0) drop-shadow(0 30px 36px rgba(0,0,0,.6))}
- 63%{opacity:1;transform:translate3d(0,0,0) scale(1) rotateX(0) rotateZ(0);filter:blur(0) drop-shadow(0 30px 36px rgba(0,0,0,.6));animation-timing-function:cubic-bezier(.55,0,1,.45)}
- 80%,100%{opacity:1;transform:translate3d(-8vw,115vh,0) scale(.9) rotateX(12deg) rotateZ(-18deg);filter:blur(4px) drop-shadow(0 30px 36px rgba(0,0,0,.6))}}
-/* secousse à l'impact */
-.slate-in{animation:knock 3s linear both}
-@keyframes knock{0%,47.2%{transform:none}48%{transform:translate(0,7px) rotate(.6deg)}50%{transform:translate(-3px,-2px) rotate(-.35deg)}52.5%{transform:translate(1px,1px) rotate(.1deg)}55%,100%{transform:none}}
-/* claquette : deux barres articulées */
-.sticks{position:relative;height:clamp(54px,9vw,74px)}
-.stk{position:absolute;left:0;right:0;height:calc(50% - 2px);border:2px solid #f4f4f4;background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,0) 45%,rgba(0,0,0,.28)),repeating-linear-gradient(118deg,#f4f4f4 0 30px,#0c0c0c 30px 60px);box-shadow:inset 0 -3px 0 rgba(0,0,0,.35)}
-.stk.b{bottom:0;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(0,0,0,.3)),repeating-linear-gradient(62deg,#f4f4f4 0 30px,#0c0c0c 30px 60px)}
-.stk.t{top:0;z-index:2;border-radius:6px 6px 0 0;transform-origin:12px 100%;box-shadow:inset 0 -3px 0 rgba(0,0,0,.35),0 10px 14px rgba(0,0,0,.45);animation:snap 3s linear both}
-@keyframes snap{
- 0%,30%{transform:rotate(-38deg);filter:none;animation-timing-function:cubic-bezier(.45,0,.55,1)}
- 40%{transform:rotate(-44deg);filter:none;animation-timing-function:cubic-bezier(.8,0,1,.6)}
- 46%{filter:blur(1.4px)}
- 47.3%{transform:rotate(0);filter:none}
- 49.5%{transform:rotate(-4.5deg)}
- 52%{transform:rotate(0)}
- 53.5%{transform:rotate(-1deg)}
- 55%,100%{transform:rotate(0)}}
-.hinge{position:absolute;left:-7px;bottom:calc(50% - 15px);z-index:3;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0,#c9ccd2 28%,#7d828b 62%,#3c3f45 100%);box-shadow:0 2px 4px rgba(0,0,0,.6),inset 0 0 0 2px rgba(0,0,0,.25)}
-.hinge::after{content:"";position:absolute;inset:10px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#e6e8ec,#5b5f66)}
-/* ardoise */
-.board{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);border:2px solid #f4f4f4;border-top:0;border-radius:0 0 8px 8px;color:#fff;background:radial-gradient(ellipse at 30% 20%,#173170 0,#0b1d45 55%,#071433 100%);overflow:hidden}
-.board::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;mix-blend-mode:screen;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
-.board::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.09) 0,rgba(255,255,255,0) 38%)}
-.board figure{margin:0;padding:clamp(14px,2.4vw,22px);border-right:2px solid rgba(255,255,255,.8);display:grid;place-items:center}
-.board figure img{width:clamp(84px,17vw,150px);aspect-ratio:1;border-radius:50%;object-fit:cover;border:2px solid #fff;animation:pin .9s .55s cubic-bezier(.22,1,.36,1) both}
-@keyframes pin{from{opacity:0;transform:scale(.7)}}
-.cells{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-.cell{padding:clamp(10px,1.8vw,16px) clamp(12px,2vw,18px);border-bottom:2px solid rgba(255,255,255,.8);overflow:hidden}
-.cell.w{grid-column:1/-1}
-.cells .cell:nth-last-child(-n+3){border-bottom:0}
-.cells .cell:nth-last-child(-n+2){border-left:2px solid rgba(255,255,255,.8)}
-.cell small{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#8fb0f0;margin-bottom:6px}
-.cell b,.cell span{display:block;animation:rise .8s cubic-bezier(.22,1,.36,1) both}
-.cell b{font-size:clamp(26px,4.6vw,46px);font-weight:700;line-height:1.02;letter-spacing:-.01em;animation-delay:.6s}
-.cell span{font-size:clamp(16px,2.4vw,24px);font-weight:300;animation-delay:.75s}
-.cells .cell:nth-last-child(-n+3) span{font-size:clamp(14px,2vw,20px);font-weight:400;animation-delay:.9s}
-@keyframes rise{from{opacity:0;transform:translateY(105%)}}
-.skip{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#777;animation:skipv 3s linear both}
-@keyframes skipv{0%,30%{opacity:0}38%,60%{opacity:1}68%,100%{opacity:0}}
-@media(max-width:700px){.board{grid-template-columns:minmax(0,1fr)}.board figure{border-right:0;border-bottom:2px solid rgba(255,255,255,.8);justify-items:start}.cell b{font-size:30px}}
-</style>
-<script>
-(function(){var d=document.documentElement;window.__clapSkip=function(){};
-/* clap : seulement à la première visite (ou avec ?clap), jamais en mode économie de données */
-var vu=false;try{vu=localStorage.getItem('clapVu')==='1';localStorage.setItem('clapVu','1')}catch(e){}
-if(/[?&]clap\b/.test(location.search))vu=false;
-if(vu||(navigator.connection&&navigator.connection.saveData))return;
-if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-d.classList.add('clap','intro');
-var end=function(){d.classList.remove('intro','clap')};
-window.__clapSkip=end;
-setTimeout(function(){d.classList.remove('intro')},2300);
-setTimeout(function(){d.classList.remove('clap')},2950);
-addEventListener('keydown',function(e){if(e.key==='Escape')end()},{once:true});
-})();
-</script>
-<style>
 /* ---------- rubriques sombres : noir et indigo ---------- */
 .lt:not(.lit){background-color:var(--k);color:var(--w)}
 #disciplines,#apropos,#cv{background-color:#0a1838}
@@ -528,7 +455,6 @@ addEventListener('keydown',function(e){if(e.key==='Escape')end()},{once:true});
 .tits{list-style:none;margin:clamp(14px,1.6vw,22px) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px;max-width:980px}
 .tits li{padding:7px 14px;border:1px solid rgba(255,255,255,.32);border-radius:999px;font-size:clamp(13px,1.1vw,16px);font-weight:400;color:#e9eef8;background:rgba(10,10,10,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:fade .9s var(--e) both;animation-delay:calc(.3s + var(--t)*.09s)}
 .tits li:first-child{border-color:var(--a2);color:#fff}
-.clap-tits{display:block;margin-top:6px;font-style:normal;font-size:clamp(11px,1.5vw,14px);line-height:1.35;color:#b9c6e4;animation:rise .8s .85s cubic-bezier(.22,1,.36,1) both}
 .phd{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;align-items:end}.phd .adk{grid-column:1;grid-row:1}.phd .h2{grid-column:1;grid-row:2}.phd .dm{grid-column:2;grid-row:1/3}
 /* ---------- 3D : entrées en bascule et inclinaison au survol ---------- */
 .js .rv3{opacity:0;transform:perspective(1000px) rotateX(-42deg) translate3d(0,56px,-40px);transform-origin:50% 0;transition:opacity .9s var(--e),transform 1.3s var(--e),background .4s var(--e),color .4s;transition-delay:calc(var(--k3,0)*80ms)}
@@ -716,24 +642,6 @@ html.pasthero .hd nav a{padding-block:14px}
 </style>
 </head>
 <body>
-<div class="clap-ov" aria-hidden="true" onclick="window.__clapSkip&&window.__clapSkip()">
-  <div class="slate">
-    <div class="slate-in">
-    <div class="sticks"><div class="stk b"></div><div class="stk t"></div><span class="hinge"></span></div>
-    <div class="board">
-      <figure><img src="media/portrait-clap.webp" alt="" width="420" height="420" decoding="async"></figure>
-      <div class="cells">
-        <div class="cell w"><small>Réalisation</small><b class="clap-nom">Mamadou Mallé</b></div>
-        <div class="cell w"><small>Poste</small><span class="clap-role">Directeur de création</span><i class="clap-tits"></i></div>
-        <div class="cell"><small>Scène</small><span>01</span></div>
-        <div class="cell"><small>Prise</small><span>01</span></div>
-        <div class="cell"><small>Agence</small><span>McCann</span></div>
-      </div>
-    </div>
-    </div>
-  </div>
-  <p class="skip">Cliquer pour passer</p>
-</div>
 <div class="prog" id="prog" aria-hidden="true"></div>
 <div class="cur" id="cur" aria-hidden="true"></div>
 <header class="hd" id="hd">
@@ -941,7 +849,7 @@ const L=o=>TR?TR.deep(o):o;
 const CT={
   nom:'Mamadou Mallé',
   role:'Directeur de création',
-  /* autres casquettes, affichées sous le titre et dans le clap */
+  /* autres casquettes, affichées sous le titre */
   titres:['Réalisateur','Motion designer 3D','Illustrateur 3D','Spécialiste IA','Spécialiste de la capture de jumeaux numériques'],
   signature:'McCann Conakry · Conakry, Guinée',
   intro:'Je conçois des plateformes de marque et des campagnes 360°, et je les réalise : film, motion 2D et 3D, illustration, jumeaux numériques et espaces de marque.',
@@ -1018,7 +926,11 @@ const W=[
   {t:'Guimi d’or',f:'Identité de marque',cl:'Guimi d’or',y:2022,d:['cam'],c:'okv',m:'guimi',g:6,ctx:'Créer de zéro l’identité de la marque Guimi d’or.',idea:'Un G coiffé d’une toque, chaleureux et gourmand, en brun et or.',make:'Logo, palette, puis déclinaisons : enseigne, tenues, sacs, casquettes, mugs.',role:'Création de l’identité et direction artistique.',liv:['Logo','Palette de couleurs','Maquettes de déclinaisons']},
   {t:'Cabinet AOD Avocats',f:'Aménagement intérieur',cl:'AOD Avocats',y:2026,d:['esp'],c:'ksu',m:'aod',g:4,ctx:'Repenser l’accueil et les salles de réunion d’un cabinet d’avocats.',idea:'Bois clair, bleu profond et art africain contemporain : sérieux, mais chaleureux.',make:'Plans d’aménagement, puis rendus photoréalistes produits avec l’IA (Nano Banana) pour valider l’ambiance avant les travaux.',role:'Concept d’aménagement et direction des rendus.',liv:['Rendus de l’accueil, du salon, de la salle de réunion et des bureaux']},
   {t:'Boutiques de téléphonie',f:'Concepts d’espaces commerciaux',cl:'Distribution téléphonie',y:2021,d:['esp','d3'],c:'ksu',m:'boutiques',g:4,ctx:'Concevoir des points de vente et un lounge où l’on teste les produits.',idea:'Des îlots de démonstration ouverts, des couleurs vives, la marque visible de loin.',make:'Modélisation et rendus 3D des boutiques, du mobilier et de la signalétique.',role:'Conception des espaces et rendus 3D.',liv:['Rendus 3D','Plans de mobilier']},
-  {t:'Prévention santé',f:'Série d’illustrations',cl:'MEMISA',y:2021,d:['ill'],c:'vko',m:'memisa',g:4,ctx:'Sensibiliser aux gestes barrières dans les centres de santé et les communautés.',idea:'Des personnages proches du public, dessinés à la main, qui montrent les bons gestes.',make:'Une vingtaine d’illustrations numériques pour des supports imprimés et digitaux.',role:'Illustration et direction artistique.',liv:['Une vingtaine d’illustrations','Affiches et supports de formation']},
+  {t:'Prévention santé',f:'Bande dessinée de prévention',cl:'MEMISA',y:2021,d:['ill'],c:'vko',m:'memisa',g:18,ctx:'Sensibiliser aux gestes barrières dans les centres de santé et les communautés.',idea:'Des personnages proches du public, dessinés à la main, qui montrent les bons gestes.',make:'19 planches de bande dessinée numérique pour des supports imprimés et digitaux.',role:'Illustration et direction artistique.',liv:['19 planches de bande dessinée','Affiches et supports de formation']},
+  {t:'Bandes dessinées de sensibilisation',f:'Planches de bande dessinée',cl:'Indépendant',y:2021,d:['ill'],c:'vko',m:'bd-sensib',g:6,ctx:'Parler de santé aux familles avec des histoires qu’on a envie de lire jusqu’au bout.',idea:'Des récits courts, des personnages du quotidien et des dialogues simples : « L’allaitement maternel » et « Les gestes qui sauvent ».',make:'Découpage, dessin, mise en couleur et lettrage des planches.',role:'Dessin, couleur et mise en page.',liv:['6 planches de bande dessinée','Allaitement maternel et gestes qui sauvent']},
+  {t:'Illustrations réalistes',f:'Scènes de vie et récits illustrés',cl:'Indépendant',y:2021,d:['ill'],c:'vko',m:'ill-realistes',g:21,ctx:'Donner un visage aux messages : santé, protection de l’enfance, vie de tous les jours.',idea:'Des scènes dessinées à la main, réalistes, ancrées dans les paysages, les tenues et les gestes d’Afrique de l’Ouest.',make:'Du crayonné à la couleur numérique, en passant par l’encrage.',role:'Illustration.',liv:['21 illustrations','Crayonnés, encrages et couleurs']},
+  {t:'Personnages',f:'Création de personnages en 2D et en 3D',cl:'Indépendant',y:2021,d:['ill','d3'],c:'vko',m:'personnages',g:10,ctx:'Créer des personnages attachants, capables de porter une marque ou une histoire.',idea:'Des héros avec une silhouette et une attitude qu’on reconnaît du premier coup d’œil, comme Madou.',make:'Recherches au crayon, encrage, mise en couleur et modélisation 3D.',role:'Création des personnages et illustration.',liv:['10 dessins de personnages','Versions 2D et 3D']},
+  {t:'Caricatures 2D et 3D',f:'Caricature en deux versions',cl:'Indépendant',y:2026,d:['ill','d3'],c:'vko',m:'caricatures',g:2,ctx:'Croquer un personnage avec humour, en gardant ce qui le rend reconnaissable.',idea:'Un même personnage, bras croisés et lunettes violettes, dessiné en 2D puis repris en 3D.',make:'Une version dessinée et une version en volume, avec la même attitude.',role:'Illustration.',liv:['Caricature 2D','Caricature 3D']},
   {t:'Viande séchée et Yadi',f:'Affiches et logo',cl:'Marques alimentaires',y:2021,d:['cam'],c:'uso',m:'packaging',g:3,ctx:'Donner de l’appétit et du caractère à de petites marques alimentaires.',idea:'Rouge, bois et gros titres pour la viande séchée ; un logo rond et gourmand pour Yadi.',make:'Affiches produit, mise en scène du packaging, création du logo.',role:'Direction artistique et graphisme.',liv:['Série d’affiches','Logo Yadi']},
   {t:'Les années Bamako',f:'Films, publicités et animations, 2006 – 2018',cl:'DFA Communication',y:2018,d:['film','d2'],c:'svo',m:'mali',fm:1,g:3,ctx:'Douze ans de production à Bamako, de graphiste à directeur de création.',idea:'Tout faire en interne : écrire, tourner, monter, animer, habiller.',make:'Des dizaines de films et d’animations pour Orange Mali, Total, Ecobank, Samsung, le HCR, l’Union européenne, les Douanes maliennes, l’Afrobasket 2011 et les Orange Awards.',role:'Graphiste, puis directeur artistique et directeur de création.',liv:['Spots TV','Films institutionnels','Génériques et habillages','Animations 2D']}
 ].map(p=>{if(!p.m)return p;const b=`media/p/${p.m}/`;return {...p,img:b+'poster.webp',imgm:b+'poster-m.webp',loop:p.lp?b+'loop.mp4':'',film:p.fm?b+'film.mp4':'',gal:Array.from({length:p.g||0},(_,i)=>`${b}g${i+1}.webp`)}});L(W);
@@ -1288,8 +1200,7 @@ setImg('hbg',CT.photos.hero);
   new MutationObserver(refit).observe(h1,{subtree:true,childList:true,characterData:true});
   new MutationObserver(refit).observe(document.getElementById('tits'),{subtree:true,childList:true,characterData:true});
 }
-document.querySelectorAll('.clap-nom').forEach(e=>e.textContent=CT.nom);document.querySelectorAll('.clap-role').forEach(e=>e.textContent=CT.role);
-const TIT=CT.titres||[];document.querySelectorAll('.clap-tits').forEach(e=>e.textContent=TIT.join(' · '));
+const TIT=CT.titres||[];
 document.getElementById('tits').innerHTML=TIT.map((t,i)=>`<li style="--t:${i}">${esc(t)}</li>`).join('');
 document.getElementById('strk').innerHTML=(CT.photos.galerie||[]).map(([src,alt])=>`<figure class="sfig"><img src="${esc(src)}"${/\.webp$/.test(src)?` srcset="${esc(src.replace(/\.webp$/,'-m.webp'))} 640w, ${esc(src)} 800w" sizes="(max-width:700px) 62vw, 31vw"`:''} alt="${esc(alt)}" loading="lazy" decoding="async"></figure>`).join('');setImg('abimg',CT.photos.apropos);setImg('offimg',CT.photos.loisirs);
 document.getElementById('stats').innerHTML=CT.stats.map(([n,sfx,l])=>`<div class="stat"><b><span data-n="${+n}">${+n}</span>${sfx?`<sup>${esc(sfx)}</sup>`:''}</b><span>${esc(l)}</span></div>`).join('');
