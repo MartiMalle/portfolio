@@ -1,4 +1,5 @@
-"""Génère cv/cv-mamadou-malle-fr.pdf et -en.pdf à partir du contenu du site (objet CT de index.html).
+"""Génère un brouillon de CV (cv/cv-genere-fr.pdf et -en.pdf) à partir du contenu du site (objet CT de index.html).
+Les CV téléchargeables du site (cv/cv-mamadou-malle-fr.pdf et -en.pdf) sont les CV 2026 fournis par Mamadou : ce script ne les touche pas.
 Usage : python3 cv/build.py   (nécessite node et Google Chrome)"""
 import json, html, pathlib, runpy, subprocess, re
 
@@ -77,7 +78,7 @@ h2:first-child{{margin-top:0}}p{{margin:0 0 5pt}}
 for lang in ("fr", "en"):
     h = ROOT / "cv" / f"cv-{lang}.html"
     h.write_text(page(lang), encoding="utf-8")
-    out = ROOT / "cv" / f"cv-mamadou-malle-{lang}.pdf"
+    out = ROOT / "cv" / f"cv-genere-{lang}.pdf"
     subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
                     f"--print-to-pdf={out}", h.as_uri()], check=True, capture_output=True)
     h.unlink()
