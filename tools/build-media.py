@@ -34,10 +34,29 @@ def kd(*names):
     return [f'{KEY}#Data/{n}' for n in names]
 
 
+PDF_LONG = 2400  # côté le plus long, en pixels, du rendu d'une affiche PDF
+
+
+def pdf(src):
+    """Première page d'un PDF d'impression, rognée au format fini (sans fonds perdus ni traits de coupe)."""
+    import fitz
+    with fitz.open(SRC / src) as doc:
+        page = doc[0]
+        box = page.trimbox
+        z = PDF_LONG / max(box.width, box.height)
+        pm = page.get_pixmap(matrix=fitz.Matrix(z, z), clip=box)
+        return Image.frombytes('RGB', (pm.width, pm.height), pm.samples)
+
+
 def img(src):
-    """Ouvre une image du dossier Portfolio, ou une image rangée dans un Keynote (« fichier.key#chemin »)."""
+    """Ouvre une image du dossier Portfolio, un PDF d'impression, ou une image rangée dans un Keynote (« fichier.key#chemin »)."""
+    if src.lower().endswith('.pdf'):
+        return pdf(src)
     if '#' not in src:
-        return Image.open(SRC / src)
+        im = Image.open(SRC / src)
+        if im.format == 'JPEG':
+            im.draft('RGB', (GAL_W * 2, GAL_W * 2))  # décodage réduit : les bâches font plusieurs centaines de mégapixels
+        return im
     arch, member = src.split('#', 1)
     import io, zipfile
     with zipfile.ZipFile(SRC / arch) as z:
@@ -144,7 +163,44 @@ A = 'Animation 2D/'
 J = 'Jumeaux numériques/'
 G = 'Graphisme/'
 B = 'Book/AU/'
+K = 'Book/'
+SOB = [K + 'Anim Guiluxe SOBRAGUI 10 04 20.mp4', K + 'Anim bière sobragui validé 22 12 20.m4v', K + 'Anim bouteilles Guini-XXL 21 12 20.m4v']
+CHOCO = [K + 'Offre Choco Magic (Digital Believer).mp4', K + 'Offre Choco Maxi (Affluent Expert).mp4', K + 'Offre Choko Malin V2.mp4']
+AKI = 'Book/Design intérieur/'
 P = {
+    'sobragui': dict(poster=('v', SOB[0], 1.0), loop=(SOB[0], 0, 6), montage=[(SOB[0], 0, 16.7), (SOB[1], 0, 24.9), (SOB[2], 0, 22.8)],
+                     gal=[K + 'BAONDEROLE_GUILUXE_3__2,5x1_0809.jpg'],
+                     galv=[(SOB[0], 11.5), (SOB[1], 7.8), (SOB[1], 10.9), (SOB[1], 20.0), (SOB[2], 1.4), (SOB[2], 7.2), (SOB[2], 18.6)]),
+    'sobragui-affiches': dict(poster=('i', K + 'SOBRAGUI I AFFICHE A2 PAYSAGE I XXL.pdf'),
+                              gal=[K + 'SOBRAGUI I AFFICHE A2 PAYSAGE I GUILUXE.pdf', K + 'SOBRAGUI I AFFICHE A2 PAYSAGE I CASTEL.pdf',
+                                   K + 'SOBRAGUI I AFFICHE A2 PAYSAGE I 33.pdf', K + 'SOBRAGUI I AFFICHE A2 PAYSAGE I GUINI.pdf',
+                                   K + 'SOBRAGUI I AFFICHE A2 PAYSAGE I WC.pdf', K + 'SOBRAGUI - XXL - CANSLEEK - A2 a - 40 x 60 .pdf',
+                                   K + 'SOBRAGUI - XXL - OUTDOOR 260619 - 800x300.jpg', K + 'SOBRAGUI - DOPPEL - OUTDOOR 260619 - 600x900.jpg',
+                                   K + 'SOBRAGUI - DOPPEL - OUTDOOR 260619 - 800x300.jpg', K + 'SOBRAGUI - 33 EXPORT - BANDEROLE (198 x 146).jpg',
+                                   K + 'SOBRAGUI - Roll Up (80 x 200)4.jpg', K + 'Castel Affichage prix A2.pdf',
+                                   K + 'SOBRAGUI I AFFICHE prix boutique Guini Inter A2 Portrait.pdf']),
+    'akiba': dict(poster=('i', AKI + 'B/Coffe shop P3.175.png'),
+                  gal=[AKI + 'A/Coffe shop.168.png', AKI + 'A/Coffe shop.161.png', AKI + 'A/Coffe shop.163.png', AKI + 'A/Coffe shop.164.png',
+                       AKI + 'A/Coffe shop.166.png', AKI + 'A/Coffe shop.167.png', AKI + 'B/Coffe shop P3.180.png', AKI + 'B/Coffe shop P3.181.png',
+                       AKI + 'B/Coffe shop P3.184.png', K + 'Coffe shop P4.186.png', K + 'Coffe shop P4.187.png',
+                       K + 'Affiche vitrine AKIBAx.pdf', K + 'Affiche vitrine AKIBAx(1).pdf']),
+    'choco': dict(poster=('i', K + 'OGC I OFFRES CHOCO I MURAL.jpg'), loop=(CHOCO[0], 1, 6),
+                  montage=[(CHOCO[0], 0, 20), (CHOCO[1], 0, 20), (CHOCO[2], 0, 20)],
+                  gal=[K + 'Choco Magik 3X4.pdf', K + 'Choco Maxi 3X4.pdf', K + 'OGC I OFFRES CHOCO I MURAL3.jpg'],
+                  galv=[(CHOCO[0], 3.75), (CHOCO[1], 6.25), (CHOCO[2], 8.75)]),
+    'syli': dict(poster=('i', K + 'Campagne Instit CAN4.jpg'),
+                 gal=[K + 'Campagne Instit CAN.jpg', K + 'Campagne Instit CAN2.jpg', K + 'Campagne Instit CAN3.jpg', K + 'Affiche 60x80 Orange avant CAN.pdf']),
+    'offres-orange': dict(poster=('i', K + 'OGC I Orange Energie 4X3 12M2_01.pdf'),
+                          gal=[K + 'Flybox Home 4G 12M2 - V15 191119.jpg', K + 'EXE TEASER 2 - OGN 4G -  170x232.pdf', K + 'OGN 4G -EXE KALOUM 230x201.pdf',
+                               K + 'OGN I SWAP SIM- 4G I 420x270.pdf', K + '4X3 Orange Magik voice best 0509x(1).pdf', K + 'OGN I Funtones A5 - 09320.pdf',
+                               K + 'ORANGE_Domino_A5 0409 VDEF.pdf', K + 'OGC I BII I  insta 1080 x 1080 - 101120.png', K + 'AMEA I HAJJ I VOICE I 4X3 - EN.jpg',
+                               K + 'Assurance LANALA 030519 - 12M2.jpg', K + 'Lutte contre la corruption 40x60 070820.pdf',
+                               K + 'OGC I FONDATION 700x300 EDUCATION 1.pdf', K + 'OGC I FONDATION 700x300 SANTE.pdf']),
+    'marques': dict(poster=('i', K + 'Sheraton St Valentin 4x3.pdf'),
+                    gal=[K + 'KAKEMONO_caprisun_2x0,8m - 121119 a.pdf', K + 'Station Star Oil 24 09 19.pdf', K + 'SGBG I AFFICHAGE AEROPORT I 500x500 2018.pdf',
+                         K + 'UPENDO - A5.pdf', K + 'Bache KAMANOYAH.pdf']),
+    'sukara': dict(poster=('i', K + 'Packaging 1Kg Boite rendu B.149.png'),
+                   gal=[K + 'Packeging sachet 1kg.png', K + 'Buchette 7g A.png']),
     'omea': dict(film=(F + 'JOURNAL OMEA 2eme EDITION MADAGASCAR version courte 29 03 26.mp4', 0, 70), loop=('3D & CGI/JOURNAL OMEA Concept Globe.m4v', 0, 5),
                  poster=('i', 'Espaces/Plateau 3 OMEA Hight Tech A.jpg'),
                  gal=['Espaces/Plateau 3 OMEA Hight Tech A.jpg', 'Espaces/Plateau 2 AFRO OMEA.jpg', 'Espaces/Plateau 1 OMEA minimaliste B.jpg', 'Espaces/Plateau OMEA NEWS.png', 'Espaces/Plateau 3 Hight Tech OMEA B.jpg'],
@@ -169,7 +225,9 @@ P = {
                  poster=('v', J + 'RPReplay_Final1697541244.mov', 95),
                  galv=[(J + 'RPReplay_Final1697541525.mov', 20), (J + 'RPReplay_Final1654297305.mov', 30), (J + 'RPReplay_Final1654295314.mov', 40), (J + 'RPReplay_Final1697541874.mov', 30)]),
     'casablanca': dict(film=(F + 'Spot Resto Casablanca.mp4', 0, None), loop=('3D & CGI/Anim LOGO Casa 1.mp4', 0, 6), poster=('v', F + 'Spot Resto Casablanca.mp4', 18)),
-    'coyah': dict(film=(F + 'Spot TV Coyah 26 06 19.mp4', 0, None), loop=(F + 'Spot TV Coyah 26 06 19.mp4', 1), poster=('v', F + 'Spot TV Coyah 26 06 19.mp4', 22)),
+    'coyah': dict(film=(F + 'Spot TV Coyah 26 06 19.mp4', 0, None), loop=(F + 'Spot TV Coyah 26 06 19.mp4', 1), poster=('v', F + 'Spot TV Coyah 26 06 19.mp4', 22),
+                  gal=[K + 'SOGECILE I CAMPAGNE 2019 COYAH 12M2.pdf', K + 'Visuel Coyah.jpg', K + 'SOGECILE I CAMPAGNE 2019 COYAH 900x600.pdf',
+                       K + 'BOTTLES ALL-Coyah.png', K + 'parasol-COYAH.jpg', K + 'Kakemono Coyah.pdf']),
     'sgg': dict(film=(F + 'SGG FInal PAD.mov', 0, None), loop=(F + 'SGG FInal PAD.mov', 18), poster=('v', F + 'SGG FInal PAD.mov', 20)),
     'danastrol': dict(film=(A + 'Spot DANASTROL.mp4', 0, None), loop=(A + 'Spot DANASTROL.mp4', 10), poster=('v', A + 'Spot DANASTROL.mp4', 20)),
     'bibichic': dict(film=(F + 'eef26175-3b81-4de8-8834-071dfe458e21.mp4', 0, None, 540, 960), poster=('v', F + 'eef26175-3b81-4de8-8834-071dfe458e21.mp4', 30),

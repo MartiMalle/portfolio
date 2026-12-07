@@ -2,6 +2,8 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://martimalle.github.io/portfolio/</loc></url>
   <url><loc>https://martimalle.github.io/portfolio/?lang=en</loc></url>
+  <url><loc>https://martimalle.github.io/portfolio/p/sobragui/</loc></url>
+  <url><loc>https://martimalle.github.io/portfolio/p/sobragui-affiches/</loc></url>
   <url><loc>https://martimalle.github.io/portfolio/p/omea/</loc></url>
   <url><loc>https://martimalle.github.io/portfolio/p/om-anim/</loc></url>
   <url><loc>https://martimalle.github.io/portfolio/p/ambassadeur/</loc></url>
@@ -24,5 +26,11 @@
   <url><loc>https://martimalle.github.io/portfolio/p/personnages/</loc></url>
   <url><loc>https://martimalle.github.io/portfolio/p/caricatures/</loc></url>
   <url><loc>https://martimalle.github.io/portfolio/p/packaging/</loc></url>
+  <url><loc>https://martimalle.github.io/portfolio/p/akiba/</loc></url>
+  <url><loc>https://martimalle.github.io/portfolio/p/choco/</loc></url>
+  <url><loc>https://martimalle.github.io/portfolio/p/syli/</loc></url>
+  <url><loc>https://martimalle.github.io/portfolio/p/offres-orange/</loc></url>
+  <url><loc>https://martimalle.github.io/portfolio/p/marques/</loc></url>
+  <url><loc>https://martimalle.github.io/portfolio/p/sukara/</loc></url>
   <url><loc>https://martimalle.github.io/portfolio/p/mali/</loc></url>
 </urlset>
