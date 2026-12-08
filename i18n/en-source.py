@@ -870,21 +870,6 @@ EN = {
     'Guirlande': 'Garland',
     'Affiche prix 40 × 60': '40 × 60 price poster',
     'Kakémono des trois saveurs': 'Roll-up banner, the three flavours',
-    # rubrique bande dessinée
-    'Bande dessinée': 'Comics',
-    'Illustration numérique, roughs et storyboards.': 'Digital illustration, roughs and storyboards.',
-    'Récits courts en planches : découpage, dessin, couleur et lettrage, pour faire passer un message de santé.': 'Short stories told in comic pages: panel layout, drawing, colour and lettering, to get a health message across.',
-    'Trois histoires courtes pour parler de santé aux familles : découpage, dessin, couleur et lettrage. Touchez une planche pour la lire en grand.': 'Three short stories that talk about health with families: panel layout, drawing, colour and lettering. Tap a page to read it full size.',
-    'Voir la fiche du projet': 'See the project page',
-    'L’allaitement maternel': 'Breastfeeding',
-    'Les gestes qui sauvent': 'Life-saving gestures',
-    'Témoignage': 'A mother’s story',
-    'Prescripteur': 'The health worker',
-    'L’allaitement maternel, témoignage': 'Breastfeeding, a mother’s story',
-    'L’allaitement maternel, prescripteur': 'Breastfeeding, the health worker',
-    'Planche unique': 'Single page',
-    '3 histoires courtes': '3 short stories',
-    'L’allaitement maternel et Les gestes qui sauvent': 'Breastfeeding and Life-saving gestures',
 }
 
 # Textes qui contiennent un nombre variable : [motif, remplacement]
