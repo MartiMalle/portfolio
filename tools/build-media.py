@@ -141,8 +141,10 @@ def montage(parts, dst, w=1280, h=720, crf=30):
                  'anullsrc=r=48000:cl=stereo', '-filter_complex', f'[0:v]{vf}[v];[0:a]{af}[a]', '-map', '[v]', '-map', '[a]',
                  '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-c:a', 'aac', '-b:a', '192k', str(p)]) \
                 if has_audio(SRC / s) else \
-                run(['-ss', str(ss), '-t', str(t), '-i', str(SRC / s), '-f', 'lavfi', '-t', str(t), '-i',
-                     'anullsrc=r=48000:cl=stereo', '-vf', vf, '-map', '0:v:0', '-map', '1:a', '-c:v', 'libx264',
+                run([*(['-loop', '1', '-framerate', '25', '-t', str(t)] if s.lower().endswith(('.png', '.jpg', '.jpeg')) else ['-ss', str(ss), '-t', str(t)]),
+                     '-i', str(SRC / s), '-f', 'lavfi', '-t', str(t), '-i', 'anullsrc=r=48000:cl=stereo',
+                     '-vf', (f"crop='min(iw,ih*16/9)':'min(ih,iw*9/16)',scale={w * 2}:-2,zoompan=z='min(zoom+0.0006,1.06)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={w}x{h}:fps=25," if s.lower().endswith(('.png', '.jpg', '.jpeg')) else '') + vf,
+                     '-map', '0:v:0', '-map', '1:a', '-c:v', 'libx264',
                      '-preset', 'veryfast', '-crf', '18', '-c:a', 'aac', '-b:a', '192k', '-shortest', str(p)])
             lst.append(f"file '{p}'")
         (Path(td) / 'l.txt').write_text('\n'.join(lst))
@@ -265,11 +267,12 @@ P = {
 }
 
 SHOWREEL = [(F + 'Spot Resto Casablanca.mp4', 40, 4), (A + 'Spot Refonte Pass Nuit 25 09 26.mp4', 1, 3.5), ('3D & CGI/Jingle Intro.mp4', 0.5, 4),
-            (F + 'SGG FInal PAD.mov', 40, 4), (F + 'Spot Resto Casablanca.mp4', 14, 3.5), (A + 'Spot DANASTROL.mp4', 10, 3.5),
-            (F + 'spot testimonial Bouba valid.mp4', 4, 3.5), (J + 'RPReplay_Final1697541244.mov', 20, 3.5), (F + 'SGG FInal PAD.mov', 18, 3.5),
-            (A + 'Spot Offres Pro OM.m4v', 5, 3.5), (F + 'Spot TV Coyah 26 06 19.mp4', 1, 3.5), ('3D & CGI/JOURNAL OMEA Concept Globe.m4v', 0, 3.5),
-            (F + 'Film couverture réseau.mp4', 2, 3.5), (F + 'spot testimonial Djouma valid.mp4', 6, 3.5), (A + 'Spot TV MEGAWIN 2025.m4v', 6, 3.5),
-            ('3D & CGI/Anim LOGO Casa 1.mp4', 0, 4), (F + 'spot testimonial Fatoumata valid.mp4', 30, 4), ('3D & CGI/FINAL COMP.mp4', 4, 5)]
+            (SOB[0], 0.5, 3.5), (F + 'SGG FInal PAD.mov', 40, 4), (F + 'Spot Resto Casablanca.mp4', 14, 3.5), (A + 'Spot DANASTROL.mp4', 10, 3.5),
+            (CHOCO[0], 2, 3.5), (F + 'spot testimonial Bouba valid.mp4', 4, 3.5), (J + 'RPReplay_Final1697541244.mov', 20, 3.5),
+            (SOB[1], 15, 4), (F + 'SGG FInal PAD.mov', 18, 3.5), (A + 'Spot Offres Pro OM.m4v', 5, 3.5), (AKI + 'B/Coffe shop P3.175.png', 0, 3),
+            (F + 'Spot TV Coyah 26 06 19.mp4', 1, 3.5), ('3D & CGI/JOURNAL OMEA Concept Globe.m4v', 0, 3.5), (SOB[2], 0, 3.5),
+            (A + 'Spot TV MEGAWIN 2025.m4v', 6, 3.5), ('3D & CGI/Anim LOGO Casa 1.mp4', 0, 4), (F + 'spot testimonial Fatoumata valid.mp4', 30, 4),
+            ('3D & CGI/FINAL COMP.mp4', 4, 5)]
 
 
 MUSIC = 'Showreel/Showeel  2D et 3D M Agency 2021.mp4'  # musique du réel 2D et 3D M Agency, posée sous le showreel

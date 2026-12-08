@@ -34,7 +34,7 @@ try{s=localStorage.getItem('lang')}catch(e){}
 var l=q||s||((navigator.language||'fr').toLowerCase().indexOf('fr')===0?'fr':'en');if(l!=='en')l='fr';
 if(q){try{localStorage.setItem('lang',l)}catch(e){}}
 window.LANG=l;document.documentElement.lang=l;
-if(l==='en')document.write('<script src="i18n/en.js?v=2bc161db"><\/script>');})();
+if(l==='en')document.write('<script src="i18n/en.js?v=8a1afbab"><\/script>');})();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -133,7 +133,17 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .flt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
 .flt button{min-height:44px;padding:0 18px;border:1px solid var(--l);border-radius:999px;font-size:14px;transition:background .3s var(--e),color .3s}
 .flt button[aria-pressed=true],.flt button:hover{background:var(--w);color:var(--k);border-color:var(--w)}
-.arc{border-top:1px solid var(--l)}
+.lst{border-top:1px solid var(--l)}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.8vw,28px) clamp(12px,1.4vw,22px);margin-bottom:clamp(48px,6vw,88px)}
+.card{display:block;text-align:left;animation:fade .7s var(--e) both;animation-delay:calc(var(--n)*60ms)}
+.card .cv{display:block;aspect-ratio:4/3;overflow:hidden;border-radius:8px;background:#15161a}
+.card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s var(--e)}
+.card:hover img{transform:scale(1.04)}
+.card .d{display:block;margin-top:14px;font-size:clamp(17px,1.5vw,23px);line-height:1.15}
+.card .m{display:block;margin-top:6px;color:var(--g);font-size:14px}
+.card:hover .d{color:var(--a2)}
+@media(max-width:1000px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.cards{gap:20px 12px}.card .d{font-size:16px;margin-top:10px}.card .m{font-size:12px}}
 .it{display:grid;grid-template-columns:70px minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr) 28px;gap:20px;align-items:center;width:100%;text-align:left;padding:22px 0;border-bottom:1px solid var(--l);transition:padding .5s var(--e),color .3s}
 .it:hover{padding-left:16px;color:var(--a2)}
 .it .d{font-size:clamp(26px,2.8vw,42px)}
@@ -240,6 +250,15 @@ dialog::backdrop{background:#000}
 .gains{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:clamp(40px,5vw,64px)}
 .gains div{border-top:1px solid var(--k);padding-top:14px}
 .gains b{display:block;margin-bottom:4px}
+.iax{margin-top:clamp(56px,7vw,100px);padding-top:clamp(28px,3vw,40px);border-top:1px solid rgba(255,255,255,.22)}
+.iax h3{font-size:clamp(26px,3vw,44px);margin:0 0 clamp(20px,2.4vw,32px)}
+.iaxg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:start}
+.iaxg figure{margin:0}.iaxg img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:6px;background:#15161a}
+.iaxg figcaption{margin-top:8px;font-size:13px;color:#aab4c8}
+.iaxt{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,48px);margin:clamp(24px,3vw,36px) 0 20px}
+.iaxt b{display:block;margin-bottom:6px}.iaxt p{margin:0;color:#c3cad8;line-height:1.5}
+@media(max-width:900px){.iaxg{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.iaxt{grid-template-columns:1fr}}
 .gains p{margin:0;font-size:15px;color:#444}
 /* compétences, logiciels, formation, langues */
 .cvg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(24px,3vw,48px)}
@@ -321,6 +340,37 @@ dialog::backdrop{background:#000}
 .cst .csr{color:var(--g);font-size:15px}
 .csg{display:grid;gap:10px;margin-top:18px}.csg.c2{grid-template-columns:1fr 1fr}.csg.c3{grid-template-columns:repeat(3,1fr)}
 .csg img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:4px;background:#111}
+.csg.r43 img{aspect-ratio:4/3}.csg.r32 img{aspect-ratio:3/2}
+.cstab{margin-bottom:clamp(28px,4vw,48px)}
+.cstab button[aria-selected=true]{background:var(--w);color:var(--k);border-color:var(--w)}
+.csp .btn{margin-top:20px}
+.band{background:var(--nv);color:#fff;padding-top:clamp(56px,7vw,110px);padding-bottom:clamp(56px,7vw,110px)}
+.band .stats{margin-top:0;border-top-color:rgba(255,255,255,.22)}
+.band .stat+.stat{border-left-color:rgba(255,255,255,.16)}
+.band .stat b sup{color:var(--a2)}
+.band .stat>span{color:#c3cad8}
+.avis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(20px,3vw,40px)}
+.av{margin:0;padding-top:24px;border-top:1px solid var(--l)}
+.av blockquote{margin:0 0 18px;font-size:clamp(19px,1.7vw,26px);line-height:1.35;font-weight:300}
+.av figcaption b{display:block}.av figcaption span{color:var(--g);font-size:14px}
+.dres{margin-top:32px;padding:20px 24px;border-left:3px solid var(--a2);background:rgba(143,176,240,.07)}
+.dres h3{margin:0 0 6px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--g)}.dres p{margin:0;font-size:18px}
+.bas{margin-top:44px}.bas h3{margin:0 0 16px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--g)}
+.ba{position:relative;max-width:640px;overflow:hidden;border-radius:6px;background:#15161a;touch-action:pan-y}
+.ba>img{display:block;width:100%;height:auto}
+.ba .bb{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.ba .bb img{width:100%;height:100%;object-fit:cover;display:block}
+.ba::after{content:'';position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.2);pointer-events:none}
+.ba input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.ba input:focus-visible+.bl{outline:2px solid var(--a2)}
+.ba .bl,.ba .br{position:absolute;top:12px;padding:4px 10px;border-radius:999px;background:rgba(10,10,10,.72);color:#fff;font-size:12px;pointer-events:none}
+.ba .bl{left:12px}.ba .br{right:12px}
+.proc{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.proc figure{margin:0;flex:1 1 200px;max-width:340px}
+.proc img{display:block;width:100%;height:auto;border-radius:6px;background:#15161a}
+.proc figcaption{margin-top:8px;font-size:13px;color:var(--g)}
+.proc .arr{font-size:24px;color:var(--g)}
+@media(max-width:700px){.proc .arr{display:none}.proc figure{flex-basis:100%;max-width:none}}
 .csg figure{margin:0}.csg figcaption{margin-top:8px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--g)}
 @media (max-width:700px){.cst li{grid-template-columns:1fr}.csg.c2,.csg.c3{grid-template-columns:1fr}}
 /* fiche projet : appel à l'action et partage */
@@ -434,6 +484,7 @@ html.cc,html.cc *{cursor:none!important}
 /* ---------- thème ouest-africain ---------- */
 .pat{background-image:url(media/bogolan.svg);background-size:clamp(130px,13vw,190px) auto}
 .lit.pat{background-image:url(media/bogolan-clair.svg)}
+.lit{--a2:#2c55b0}
 .kente{position:relative;z-index:5;height:clamp(16px,2vw,28px);background:#0b1d45 url(media/kente.svg) repeat-x 0 0/auto 100%;box-shadow:0 -1px 0 rgba(255,255,255,.2),0 1px 0 rgba(255,255,255,.2)}
 .afr{position:relative;isolation:isolate;overflow:clip}
 .bgw{position:absolute;z-index:-1;top:clamp(4px,2vw,28px);left:0;font:700 clamp(110px,20vw,360px)/.8 var(--f);letter-spacing:-.05em;white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.1);pointer-events:none;user-select:none;will-change:transform}
@@ -633,12 +684,32 @@ html.pasthero .hd nav a{padding-block:14px}
 .dart.vt{aspect-ratio:auto;height:min(80vh,960px);max-height:none}
 .prix{display:inline-block;margin-bottom:12px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font-size:13px;letter-spacing:.02em}
 .dprix{margin:32px 0 0;font-size:18px}
-.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;margin-top:44px}
-.gal img{width:100%;height:auto;display:block;border-radius:6px;background:#15161a}
+.gal{columns:2 300px;column-gap:clamp(12px,1.6vw,24px);margin-top:44px}
+.gal figure{margin:0 0 clamp(16px,2vw,28px);break-inside:avoid}
+.gal figure.w{column-span:all}
+.gal .fr{border-radius:6px;overflow:hidden;background:#15161a}
+.gal img{width:100%;height:auto;display:block}
+.gal.mat .fr{padding:clamp(10px,4%,28px);background:#e8eaee;border-radius:4px}
+.gal.mat img{box-shadow:0 6px 18px rgba(10,24,56,.18)}
+.gal figcaption{margin-top:10px;font-size:13px;line-height:1.4;color:var(--g)}
+.gal figcaption span:first-child{color:#d7dbe3}
+.gal figcaption span+span::before{content:' · '}
 .star{font-style:normal;color:#9fb6e8}
 .sl>img,.sl>video{left:-9%;width:118%}
 .cap{display:flex;flex-direction:column;align-items:flex-start}
-@media(max-width:700px){.prix{font-size:12px;padding:5px 11px}.gal{gap:8px;margin-top:32px}}
+@media(max-width:700px){.prix{font-size:12px;padding:5px 11px}.gal{columns:1;margin-top:32px}.gal figure{margin-bottom:20px}}
+/* allègement : rendu différé des rubriques hors écran, effets coûteux retirés sur téléphone */
+#cas,#chiffres,#disciplines,#archive,#apropos,#parcours,#marques,#avis,#ia,#cv,#contact{content-visibility:auto;contain-intrinsic-size:auto 1100px}
+.ba{max-width:min(560px,100%)}
+@media(max-width:700px){
+  .gr::before{display:none}
+  .tits li{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(10,10,10,.55)}
+  .hbg{animation-duration:.9s}.ln>span{animation-duration:.7s}.intro{animation-duration:.7s;animation-delay:.1s}
+  .lit{height:150svh}.zoom{height:170svh}
+  .cstab,#flt{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:calc(var(--gut)*-1);margin-right:calc(var(--gut)*-1);padding:0 var(--gut)}
+  .cstab::-webkit-scrollbar,#flt::-webkit-scrollbar{display:none}.cstab button,#flt button{flex:none}
+  .cst p{font-size:16px}.sec{padding-top:clamp(56px,14vw,80px);padding-bottom:clamp(56px,14vw,80px)}
+}
 </style>
 </head>
 <body>
@@ -675,7 +746,7 @@ html.pasthero .hd nav a{padding-block:14px}
   <section class="zoom" id="showreel" aria-label="Showreel">
     <div class="zpin">
       <div class="zf" id="zf"></div>
-      <h2 class="d zt" id="zt"><span data-c="showreelTitre">Showreel 2026</span><small data-c="showreelSousTitre">Une minute de films, d’animation 2D et 3D, de jumeaux numériques et d’espaces.</small></h2>
+      <h2 class="d zt" id="zt"><span data-c="showreelTitre">Showreel 2026</span><small data-c="showreelSousTitre">Un peu plus d’une minute de films, d’animation 2D et 3D, de jumeaux numériques et d’espaces.</small></h2>
       <a class="play" id="play" href="media/p/showreel/film.mp4"><i aria-hidden="true">▶</i><span class="lab">Lancer le showreel</span></a>
     </div>
   </section>
@@ -702,7 +773,9 @@ html.pasthero .hd nav a{padding-block:14px}
   </section>
 
   <div class="kente" aria-hidden="true"></div>
-  <section class="sec gr cas" id="cas" aria-labelledby="cast">
+  <section class="sec gr cas" id="cas" aria-label="Études de cas">
+  <div class="flt cstab" role="tablist" aria-label="Études de cas"><button type="button" role="tab" id="tb-omea" aria-controls="cs-omea" aria-selected="true">OMEA News</button><button type="button" role="tab" id="tb-sobragui" aria-controls="cs-sobragui" aria-selected="false" tabindex="-1">Sobragui 3D</button><button type="button" role="tab" id="tb-siege" aria-controls="cs-siege" aria-selected="false" tabindex="-1">Siège d’Orange Guinée</button></div>
+  <div class="csp" id="cs-omea" role="tabpanel" aria-labelledby="tb-omea">
     <p class="lab rv" style="color:var(--g)">Étude de cas · Orange Moyen-Orient et Afrique · 2026</p>
     <h2 class="d h2 rv" id="cast">OMEA News, du brief à l’antenne</h2>
     <ol class="cst">
@@ -715,6 +788,39 @@ html.pasthero .hd nav a{padding-block:14px}
       <li class="rv"><span class="n">05</span><div><h3 class="d">À l’antenne</h3><p>Une deuxième édition consacrée à Madagascar.</p><p class="csr">Direction de création, conception de l’habillage et des plateaux 3D, suivi de la réalisation.</p>
         <button type="button" class="btn wa" id="casplay"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15l13-7.5z"/></svg><span>Voir l’extrait de 70 s</span></button></div></li>
     </ol>
+  </div>
+  <div class="csp" id="cs-sobragui" role="tabpanel" aria-labelledby="tb-sobragui" hidden>
+    <p class="lab" style="color:var(--g)">Étude de cas · Sobragui, Brasseries de Guinée · 2020</p>
+    <h2 class="d h2">Sobragui, une brasserie sans tournage</h2>
+    <ol class="cst">
+      <li class="rv"><span class="n">01</span><div><h3 class="d">Le brief</h3><p>Mettre en valeur toute la gamme de la brasserie nationale, de la Guiluxe aux boissons gazeuses, sans tournage.</p></div></li>
+      <li class="rv"><span class="n">02</span><div><h3 class="d">L’idée</h3><p>Des bouteilles modélisées au détail près : étiquette, capsule, condensation, mousse, et une Guiluxe « Fierté nationale depuis 1989 ».</p></div></li>
+      <li class="rv"><span class="n">03</span><div><h3 class="d">La modélisation</h3><p>Chaque bouteille est reconstruite en 3D : le verre, l’étiquette, la capsule et les gouttes de condensation.</p>
+        <div class="csg c2"><figure><img src="media/p/sobragui/g3.webp" alt="Rendu 3D des bouteilles Skol et Guiluxe" width="1280" height="720" loading="lazy" decoding="async"><figcaption>Skol et Guiluxe</figcaption></figure><figure><img src="media/p/sobragui/g6.webp" alt="Rendu 3D de la canette XXL Energy" width="1280" height="720" loading="lazy" decoding="async"><figcaption>XXL Energy</figcaption></figure></div></div></li>
+      <li class="rv"><span class="n">04</span><div><h3 class="d">Trois films</h3><p>La Guiluxe en 17 s, les bières en 25 s, puis Guini et XXL Energy en 23 s.</p>
+        <div class="csg c3"><figure><img src="media/p/sobragui/g2.webp" alt="Packshot 3D de la Guiluxe" width="1280" height="720" loading="lazy" decoding="async"><figcaption>Guiluxe</figcaption></figure><figure><img src="media/p/sobragui/g5.webp" alt="Rendu 3D de la gamme bière" width="1280" height="720" loading="lazy" decoding="async"><figcaption>Les bières</figcaption></figure><figure><img src="media/p/sobragui/g8.webp" alt="Rendu 3D de la gamme Guini et XXL" width="1280" height="720" loading="lazy" decoding="async"><figcaption>Guini et XXL</figcaption></figure></div></div></li>
+      <li class="rv"><span class="n">05</span><div><h3 class="d">Sur le terrain</h3><p>Les mêmes rendus font ensuite vivre chaque marque en affichage : affiches prix, panneaux, banderoles.</p><p class="csr">Direction de création, modélisation et animation 3D.</p>
+        <div class="csg c2 r32"><figure><img src="media/p/sobragui-affiches/g1.webp" alt="Affiche A2 Guiluxe" width="1400" height="934" loading="lazy" decoding="async"><figcaption>Guiluxe · Affiche A2</figcaption></figure><figure><img src="media/p/sobragui-affiches/g2.webp" alt="Affiche A2 Castel" width="1400" height="934" loading="lazy" decoding="async"><figcaption>Castel · Affiche A2</figcaption></figure></div>
+        <button type="button" class="btn wa" data-open="sobragui"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15l13-7.5z"/></svg><span>Voir les trois films</span></button></div></li>
+    </ol>
+  </div>
+  <div class="csp" id="cs-siege" role="tabpanel" aria-labelledby="tb-siege" hidden>
+    <p class="lab" style="color:var(--g)">Étude de cas · Orange Guinée · 2026</p>
+    <h2 class="d h2">Le siège d’Orange Guinée, de l’écran au mur</h2>
+    <ol class="cst">
+      <li class="rv"><span class="n">01</span><div><h3 class="d">Le brief</h3><p>Faire du siège un lieu qui parle de la Guinée et des métiers d’Orange.</p></div></li>
+      <li class="rv"><span class="n">02</span><div><h3 class="d">L’idée</h3><p>Chaque étage raconte une région ou un métier : « Bienvenue en Basse Guinée », la finance, la performance, la protection des clients.</p></div></li>
+      <li class="rv"><span class="n">03</span><div><h3 class="d">Les rendus 3D</h3><p>Avant la pose, le hall d’accueil et la façade sont validés en 3D.</p>
+        <div class="csg c2 r43"><figure><img src="media/p/siege/g5.webp" alt="Rendu 3D du hall d’accueil" width="1400" height="989" loading="lazy" decoding="async"><figcaption>Hall d’accueil</figcaption></figure><figure><img src="media/p/siege/g7.webp" alt="Rendu 3D de la façade" width="1400" height="989" loading="lazy" decoding="async"><figcaption>Façade</figcaption></figure></div></div></li>
+      <li class="rv"><span class="n">04</span><div><h3 class="d">Les fresques posées</h3><p>Fresques murales illustrées et signalétique, posées étage par étage.</p><p class="csr">Concept, direction artistique, illustrations et rendus 3D.</p>
+        <div class="csg c3 r43"><figure><img src="media/p/siege/g1.webp" alt="Fresque « Bienvenue en Basse Guinée » posée au siège" width="1400" height="1050" loading="lazy" decoding="async"><figcaption>Basse Guinée</figcaption></figure><figure><img src="media/p/siege/g2.webp" alt="Fresque murale au siège d’Orange Guinée" width="1400" height="1050" loading="lazy" decoding="async"></figure><figure><img src="media/p/siege/g3.webp" alt="Fresque murale au siège d’Orange Guinée" width="1400" height="1050" loading="lazy" decoding="async"></figure></div>
+        <button type="button" class="btn wa" data-open="siege"><span>Voir le projet complet</span></button></div></li>
+    </ol>
+  </div>
+  </section>
+
+  <section class="sec band" id="chiffres" aria-label="En chiffres">
+    <div class="stats rv" id="stats"></div>
   </section>
 
   <section class="lt sec pat" id="disciplines">
@@ -740,7 +846,6 @@ html.pasthero .hd nav a{padding-block:14px}
         <dl class="rv" id="facts"></dl>
       </div>
     </div>
-    <div class="stats rv" id="stats"></div>
     <div class="strip" id="strip" aria-label="Portraits"><div class="strk" id="strk"></div></div>
   </section>
 
@@ -760,6 +865,11 @@ html.pasthero .hd nav a{padding-block:14px}
     <div class="mq rev"><div class="mqr" id="mq2"></div></div>
   </section>
 
+  <section class="sec gr" id="avis" aria-labelledby="avist" hidden>
+    <h2 class="d h2 rv" id="avist">Ce qu’en disent mes clients</h2>
+    <div class="avis" id="avl"></div>
+  </section>
+
   <section class="lt sec" id="ia">
     <div class="iah">
       <h2 class="d rv" data-c="iaTitre"></h2>
@@ -769,6 +879,13 @@ html.pasthero .hd nav a{padding-block:14px}
     <ol class="st5" id="st5"></ol>
     <div class="tools" id="tools"></div>
     <div class="gains" id="gains"></div>
+    <div class="iax rv">
+      <p class="lab" style="color:var(--g);margin:0 0 10px">Exemple · Cabinet AOD Avocats · 2026</p>
+      <h3 class="d">32 rendus en moins de 7 heures</h3>
+      <div class="iaxg"><figure><img src="media/ia/aod-1-m.webp" srcset="media/ia/aod-1-m.webp 720w, media/ia/aod-1.webp 1400w" sizes="(max-width:700px) 92vw, 25vw" width="1400" height="781" alt="Première piste du hall d’accueil du cabinet AOD, rendu IA" loading="lazy" decoding="async"><figcaption>01 · Première piste du hall</figcaption></figure><figure><img src="media/ia/aod-2-m.webp" srcset="media/ia/aod-2-m.webp 720w, media/ia/aod-2.webp 1400w" sizes="(max-width:700px) 92vw, 25vw" width="1400" height="1400" alt="Salle de réunion du cabinet AOD, rendu IA" loading="lazy" decoding="async"><figcaption>02 · Salle de réunion</figcaption></figure><figure><img src="media/ia/aod-3-m.webp" srcset="media/ia/aod-3-m.webp 720w, media/ia/aod-3.webp 1400w" sizes="(max-width:700px) 92vw, 25vw" width="1400" height="781" alt="Plan d’aménagement du cabinet AOD vu de dessus, rendu IA" loading="lazy" decoding="async"><figcaption>03 · Plan d’ensemble</figcaption></figure><figure><img src="media/ia/aod-4-m.webp" srcset="media/ia/aod-4-m.webp 720w, media/ia/aod-4.webp 1400w" sizes="(max-width:700px) 92vw, 25vw" width="1400" height="781" alt="Dernière variante du hall d’accueil du cabinet AOD, rendu IA" loading="lazy" decoding="async"><figcaption>04 · Dernière variante du hall</figcaption></figure></div>
+      <div class="iaxt"><div><b>Ce que j’ai décidé</b><p>Le plan d’aménagement, l’ambiance (bois clair, bleu profond, art africain contemporain), la place du logo et les vues à montrer au client.</p></div><div><b>Ce que l’IA a fait</b><p>Les rendus photoréalistes avec Nano Banana, variante après variante, pour valider l’ambiance avant les travaux.</p></div></div>
+      <button type="button" class="btn" data-open="aod"><span>Voir le projet</span></button>
+    </div>
   </section>
 
   <section class="lt sec pat" id="cv">
@@ -857,7 +974,7 @@ const CT={
     /* bande de portraits sous « À propos » : [image, description] */
     galerie:[['media/vie-salon.webp','Mamadou Mallé debout dans un salon clair, téléphone en main'],['media/vie-energie.webp','Mamadou Mallé souriant sur fond bleu, mains tendues vers l’objectif'],['media/vie-horizon.webp','Mamadou Mallé assis face à la ville au coucher du soleil'],['media/vie-sport.webp','Mamadou Mallé en survêtement bleu marine dans un vestiaire']]},
   showreelTitre:'Showreel 2026',
-  showreelSousTitre:'Une minute de films, d’animation 2D et 3D, de jumeaux numériques et d’espaces.',
+  showreelSousTitre:'Un peu plus d’une minute de films, d’animation 2D et 3D, de jumeaux numériques et d’espaces.',
   showreelLien:'media/p/showreel/film.mp4',
   showreel:{img:'media/p/showreel/poster.webp',loop:'media/p/showreel/loop.mp4',film:'media/p/showreel/film.mp4'},
   manifeste:'Une idée forte, puis tous les formats pour la faire vivre.',
@@ -866,6 +983,7 @@ const CT={
   accroche:'Vingt ans que je transforme des briefs en campagnes, au Mali puis en Guinée. Depuis peu, l’IA fait partie de mes outils de tous les jours.',
   bio:'J’ai commencé comme graphiste et vidéaste, et je produis encore moi-même. Aujourd’hui, je construis des plateformes de marque et des campagnes 360° et je dirige les équipes créatives et de production. Je fais aussi du film, du motion 2D/3D et de l’illustration, et je travaille chaque jour avec Claude, ChatGPT, Gemini, Midjourney ou Runway.',
   faits:[['Agence','McCann Conakry, réseau McCann Worldgroup'],['Basé à','Conakry, Guinée'],['Nationalité','Ivoiro-malienne']],
+  avis:[],
   stats:[[20,'','ans dans la publicité, depuis 2006'],[15,'','ans comme DA puis directeur de création'],[60,'+','marques et institutions accompagnées'],[10,'+','outils d’IA utilisés en production']],
   parcours:[
     {poste:'Directeur de création',org:'McCann Conakry · réseau McCann Worldgroup · Guinée',dates:'2018 – aujourd’hui',points:['Je dirige le département création : concepts, direction artistique, textes, production et validation finale des campagnes.','Je présente les recommandations aux clients et je mène les compétitions d’agence.','Je conçois des campagnes 360° (TV, radio, affichage, digital, activation) pour des clients des télécoms, de la banque, des mines, de l’hôtellerie et de la grande consommation.','J’ai intégré l’IA générative au travail du studio, des premières idées jusqu’aux déclinaisons.']},
@@ -908,11 +1026,18 @@ const DI=[
   {k:'scan',n:'Jumeaux numériques',c:'kwv',p:'Avec Yéli, mon propre studio : captures photogrammétriques et lidar de lieux, d’objets et de personnes, pour visites virtuelles, VFX et archives.',t:'Photogrammétrie · lidar · Gaussian splatting'},
   {k:'esp',n:'Espaces',c:'ksu',p:'Scénographies de stands, d’agences et d’évènements : concept, plans 3D, signalétique et suivi de chantier.',t:'Plans · rendus 3D · suivi de fabrication'}
 ];L(DI);
+/* légendes et formats des galeries (générés depuis media/p/) */
+const CAPS={"sobragui":["Guiluxe · Banderole","Guiluxe · Packshot 3D","Skol et Guiluxe · Rendu 3D","Panach’ et Doppel Munich · Rendu 3D","Gamme bière · Rendu 3D","XXL Energy · Rendu 3D","Guini · Rendu 3D","Gamme Guini et XXL · Rendu 3D"],"sobragui-affiches":["Guiluxe · Affiche A2","Castel · Affiche A2","33 Export · Affiche A2","Guini · Affiche A2","World Cola · Affiche A2","XXL Energy · Affiche 40 × 60","XXL Energy · Panneau 800 × 300","Doppel Munich · Panneau 600 × 900","Doppel Munich · Panneau 800 × 300","33 Export · Banderole","33 Export · Roll-up 80 × 200","Castel · Affiche prix A2","Guini · Affiche boutique A2"],"akiba":["Concept A · Façade","Concept A · Coin salon","Concept A · Mange-debout","Concept A · Espace d’attente","Concept A · Vue d’ensemble","Concept A · Plan","Concept B · Espace client","Concept B · Coin salon","Concept B · Vue d’ensemble","Concept B · Espace client","Concept B · Accueil","Affiche vitrine","Affiche vitrine"],"choco":["Choco Magik · Affiche 3 × 4","Choco Maxi · Affiche 3 × 4","Choco Maxi · Visuel mural","Choco Magik · Spot 20 s","Choco Maxi · Spot 20 s","Choco Malin · Spot 20 s"],"syli":["L’équipe · Affichage 4 × 3","Les joueurs · Affichage 4 × 3","Les joueurs · Affichage 4 × 3","La Guiné Fé Nara · Affiche 60 × 80"],"offres-orange":["Flybox Home 4G · Affichage 12 m²","4G · Teaser","4G à Kaloum · Affiche","Changement de SIM · Affiche","Fun Voice · Affichage 4 × 3","Funtones · Affiche A5","Domino 4G · Affiche A5","Smart Internet Illimité · Réseaux sociaux","Hajj · Affichage 4 × 3","Orange Money et Lanala · Affichage 12 m²","Lutte contre la corruption · Affiche 40 × 60","Fondation Orange · Éducation","Fondation Orange · Santé"],"marques":["Capri-Sun · Kakémono 2 × 0,8 m","Star Oil · Affiche","Société Générale · Affiche aéroport","Upendo · Affiche A5","Kamanoyah · Bâche"],"sukara":["Sachet 1 kg · Rendu 3D","Bûchette 7 g · Rendu 3D"],"coyah":["Guinéenne par nature · Affichage 12 m²","Guinéenne par nature · Visuel","Guinéenne par nature · Affiche 9 × 6 m","La gamme · Rendu 3D","Parasol · Rendu 3D","Kakémono"],"ambassadeur":["Saifond · Carte SIM","Serhou Guirassy · Kakémono","Saifond · Kakémono","Serhou Guirassy · Cube PLV","Serhou Guirassy · Totem","Serhou Guirassy · Kakémono"],"aod":["Accueil · Rendu IA","Salon d’attente · Rendu IA","Salle de réunion · Rendu IA","Bureaux · Rendu IA"],"bibichic":["« Encore des serviettes jetables en 2026 ? »","« Jusqu’à 6 h de protection »","« Et si on changeait les règles ? »"],"boutiques":["Îlot de démonstration","Comptoir et présentoirs","Espace d’accueil","Lounge"],"caricatures":["Version 2D","Version 3D"],"guimi":["Polo","T-shirt","Tote bag","Casquette","Mugs","Emballage"],"om-anim":["Orange Money · Spot animé","Paiement marchand Djoula · Spot animé","Max it · Spot animé","Max it · Animation de l’application"],"omea":["Plateau high-tech","Plateau afro","Plateau minimaliste","Plateau · Présentateurs","Plateau high-tech · Sujet 5G","Habillage 3D","Titres animés"],"orange-est-la":["18 ans d’Orange · Affiche","Choco Malin · Affiche","Choco Magik · Affiche","Choco Maxi · Affiche","Promo Forfaits Hajj · Affiche","18 ans d’Orange · Motif"],"packaging":["Viande séchée · Affiche","Viande séchée · Affiche","Yadi · Logo"],"siege":["Bienvenue en Basse Guinée · Fresque posée","Fresque murale","Fresque murale","Fresque murale","Hall d’accueil · Rendu 3D","Hall d’accueil · Rendu 3D","Façade · Rendu 3D","Façade · Rendu 3D"],"temoins":["Image du film","Image du film","Image du film","Image du film"],"yeli":["Visite virtuelle · Vue en plan","Espace enfants","Boutique","Chambre d’hôtel"],"mali":["Orange Awards · Générique","Afrobasket 2011 · Billboard","TNT Sat Africa · Générique"],"personnages":["Madou · Personnage final","Madou · Croquis","Personnages 2D","Personnage 3D","Personnage 3D","Personnage 3D","Personnage 3D","Dessin numérique","Dessin numérique","Dessin numérique"],"ill-realistes":["Mise en couleur","Mise en couleur","Mise en couleur","Mise en couleur","Mise en couleur","Mise en couleur","Mise en couleur","Mise en couleur","Encrage","Encrage","Mise en couleur","Mise en couleur","Mise en couleur","Mise en couleur","Mise en couleur","Mise en couleur","Mise en couleur","Mise en couleur","Mise en couleur","Encrage","Crayonné"]};
+const SUBS=['bibichic','choco','coyah','danastrol','om-anim','omea','reseau','sgg','temoins','yeli'];
+const BA={'ill-realistes':[21,20,'Crayonné','Encrage'],'caricatures':[1,2,'Version 2D','Version 3D']};
+const PROC={'personnages':[[2,'Croquis'],[1,'Personnage final']],'akiba':[[6,'Plan'],[2,'Rendu 3D']]};
+const PLANCHES=["memisa", "bd-sensib"];
+const GD={"akiba":"1400x874 1400x874 1400x874 1400x874 1400x874 1400x874 1400x875 1400x875 1400x875 1400x875 1400x875 1400x2072 1400x2072","ambassadeur":"1400x865 1400x2471 694x1848 1400x1050 1400x1050 742x1854","aod":"1400x781 1400x781 1400x781 1400x781","bd-sensib":"679x960 877x1241 877x1241 877x1241 877x1241 679x960","bibichic":"1080x1920 1080x1920 1080x1920","boutiques":"1400x784 1400x767 1400x780 1400x787","caricatures":"1400x2709 1400x2709","choco":"1400x1866 1400x1866 1240x1240 1280x720 1280x720 1280x720","coyah":"1400x1050 1400x700 1400x2369 1400x875 1000x750 1081x2401","guimi":"1400x1120 1400x1120 1400x1120 1400x1120 1400x849 1400x1400","ill-realistes":"960x669 960x679 960x679 1400x1066 1400x1038 1400x833 1400x1041 960x679 960x679 960x679 960x679 960x688 960x679 960x686 960x686 960x686 960x686 960x686 795x960 844x960 844x960","mali":"1280x720 720x576 1400x788","marques":"961x2401 1400x788 1400x1400 1400x1960 1400x490","memisa":"1400x990 1400x990 1400x990 1400x990 1400x990 1400x990 1400x990 1400x990 1400x990 1400x990 1400x990 1400x990 1400x990 1400x990 1400x990 1400x990 1400x990 1400x988","offres-orange":"1400x1050 1400x1026 1400x1601 1400x600 1400x1050 1400x1985 1400x1985 1400x1400 1400x1050 1400x1050 1400x2100 1400x600 1400x600","om-anim":"1400x788 1400x788 1400x788 1400x788","omea":"1400x764 1400x781 1400x764 1400x781 1400x764 1280x720 1400x788","orange-est-la":"1372x1840 1400x2489 1400x2489 1400x2489 874x1240 1400x893","packaging":"1400x1980 1400x1980 1400x990","personnages":"679x960 706x960 1400x829 679x960 679x960 679x960 679x960 679x960 679x960 679x960","siege":"1400x1050 1400x1050 1400x1050 1400x1050 1400x989 1400x990 1400x989 1400x989","sobragui-affiches":"1400x934 1400x934 1400x934 1400x934 1400x934 1400x2100 1400x525 1400x2100 1400x525 1169x862 1400x3501 1400x2100 1400x2100","sobragui":"591x1476 1280x720 1280x720 1280x720 1280x720 1280x720 1280x720 1280x720","sukara":"1400x840 1400x1980","syli":"1400x1050 1400x1050 1400x1050 1400x1866","temoins":"1400x788 1400x788 1400x788 1400x788","yeli":"1400x930 1400x801 1400x796 1400x929"};
 /* Projets. m: dossier dans media/p/ (affiche poster.webp), lp: boucle muette, fm: film, vt: film vertical, g: nombre d'images de galerie, prix: distinction. ft:1 = dans la bobine. */
 const W=[
   {t:'Sobragui, la bière en 3D',f:'3 animations 3D de bouteilles',cl:'Sobragui, Brasseries de Guinée',y:2020,d:['d3'],c:'kwu',ft:1,m:'sobragui',lp:1,fm:1,g:8,ctx:'Mettre en valeur toute la gamme de la brasserie nationale, de la Guiluxe aux boissons gazeuses, sans tournage.',idea:'Des bouteilles modélisées au détail près : étiquette, capsule, condensation, mousse, et une Guiluxe « Fierté nationale depuis 1989 ».',make:'Modélisation, texturing et animation 3D de la Guiluxe, des bières (Skol, 33 Export, Panach’, Doppel Munich) et des boissons Guini et XXL Energy, en trois films.',role:'Direction de création, modélisation et animation 3D.',liv:['Animation Guiluxe 17 s','Animation des bières 25 s','Animation Guini et XXL 23 s']},
   {t:'Sobragui, affichage des marques',f:'Affiches, outdoor et banderoles',cl:'Sobragui, Brasseries de Guinée',y:2019,d:['cam','d3'],c:'uso',m:'sobragui-affiches',g:13,ctx:'Faire exister chaque marque de la brasserie dans les maquis, les boutiques et sur les routes.',idea:'Une famille d’affiches : le produit en 3D sur la glace, le prix en pastille et un ton propre à chaque marque.',make:'Affiches prix A2 (Guiluxe, Castel, 33 Export, Guini, World Cola, XXL), lancement de la canette Sleek XXL, campagne Doppel Munich « Un goût puissant à dompter », roll-up et banderoles 33 Export.',role:'Direction de création, direction artistique et rendus 3D des produits.',liv:['Affiches A2 paysage et portrait','Outdoor de 190 × 160 à 1 080 × 330','Banderoles, kakémonos et roll-up']},
-  {t:'OMEA News',f:'Journal vidéo et habillage 3D',cl:'Orange Moyen-Orient et Afrique',y:2026,d:['d3','esp','film'],c:'kwu',m:'omea',lp:1,fm:1,g:7,ctx:'Donner aux filiales d’Orange en Afrique et au Moyen-Orient un rendez-vous d’information commun.',idea:'Un vrai journal télévisé de marque : une identité OMEA News, un jingle, des plateaux virtuels et des reportages par pays.',make:'Pistes d’habillage 3D (globe, connexion, loupe), trois plateaux virtuels (minimaliste, afro, high-tech), puis une deuxième édition consacrée à Madagascar.',role:'Direction de création, conception de l’habillage et des plateaux 3D, suivi de la réalisation.',liv:['Jingle et habillage 3D','3 plateaux virtuels','Journal 2e édition, Madagascar (extrait de 70 s)']},
+  {t:'OMEA News',f:'Journal vidéo et habillage 3D',cl:'Orange Moyen-Orient et Afrique',y:2026,d:['d3','esp','film'],c:'kwu',m:'omea',lp:1,fm:1,g:7,res:'Deux éditions diffusées auprès des filiales d’Orange, la deuxième consacrée à Madagascar.',ctx:'Donner aux filiales d’Orange en Afrique et au Moyen-Orient un rendez-vous d’information commun.',idea:'Un vrai journal télévisé de marque : une identité OMEA News, un jingle, des plateaux virtuels et des reportages par pays.',make:'Pistes d’habillage 3D (globe, connexion, loupe), trois plateaux virtuels (minimaliste, afro, high-tech), puis une deuxième édition consacrée à Madagascar.',role:'Direction de création, conception de l’habillage et des plateaux 3D, suivi de la réalisation.',liv:['Jingle et habillage 3D','3 plateaux virtuels','Journal 2e édition, Madagascar (extrait de 70 s)']},
   {t:'Orange Money et Max it',f:'Spots animés de 20 à 55 s',cl:'Orange Guinée · Orange Money',y:2025,d:['d2','d3'],c:'okv',ft:1,m:'om-anim',lp:1,fm:1,g:4,ctx:'Expliquer vite et clairement des offres qui changent tous les mois : pass internet, paiement marchand, parrainage, jeux.',idea:'Un univers animé reconnaissable, rythmé et très local, qui garde la même voix d’une offre à l’autre.',make:'Huit spots en 2025 et 2026 : Caravane Tabaski, Refonte Pass Nuit, Paiement marchand Djoula, Parrainage Max it, Nouveaux Pass Internet, Quiz Mégawin, Offres Pro, Tombola de fin d’année.',role:'Direction de création, scripts, storyboards et direction de l’animation.',liv:['8 spots TV et digitaux','Montage de 48 s présenté ici','Déclinaisons réseaux sociaux']},
   {t:'Signature Ambassadeur Orange',f:'Campagne 360°',cl:'Orange Guinée',y:2026,d:['cam'],c:'vko',ft:1,m:'ambassadeur',g:6,ctx:'Associer Orange à des personnalités que les Guinéens suivent déjà, dont l’artiste Saifond et le footballeur Serhou Guirassy.',idea:'Une signature manuscrite comme fil rouge : chaque ambassadeur signe pour la marque.',make:'Carte SIM collector, photo call, kakémonos, écrans, packaging et bannières digitales.',role:'Direction de création et direction artistique de la campagne.',liv:['Carte SIM collector','Photo call 4 × 2 m','Kakémonos et écrans','Packaging']},
   {t:'Paroles de clients',f:'4 films témoignages de 40 à 60 s',cl:'Orange',y:2020,d:['film'],c:'svo',ft:1,m:'temoins',lp:1,fm:1,g:4,ctx:'Montrer la place du mobile dans la vie de tous les jours, loin des studios.',idea:'Quatre portraits tournés chez les gens, Bouba, Djouma, Fatoumata et Nabintou, chacun avec son histoire.',make:'Tournage en décors naturels, plans aériens, lumière naturelle, montage et étalonnage.',role:'Direction de création et suivi de la réalisation.',liv:['4 films','Versions TV et réseaux sociaux']},
@@ -941,7 +1066,7 @@ const W=[
   {t:'Affiches pour d’autres marques',f:'Hôtellerie, boissons, banque, énergie',cl:'Sheraton, Capri-Sun, Société Générale…',y:2020,d:['cam'],c:'uso',m:'marques',g:5,ctx:'Répondre à des marques très différentes avec la même exigence d’image.',idea:'Une idée claire par affiche et une photo qui donne envie.',make:'Saint-Valentin du Sheraton Grand Conakry, kakémono Capri-Sun, Star Oil, affichage aéroport Société Générale, Upendo et Kamanoyah.',role:'Direction de création et direction artistique.',liv:['Affichage 4 × 3','Kakémonos','Affiche aéroport 5 × 5 m']},
   {t:'Sukara',f:'Packaging de sucre en poudre',cl:'Sukara',y:2020,d:['cam','d3'],c:'okv',m:'sukara',g:2,ctx:'Habiller une gamme de sucre en poudre, de la boîte d’1 kg à la bûchette de 7 g.',idea:'Jaune soleil, carreaux de sucre et un logo rond facile à repérer en rayon.',make:'Création des emballages et rendus 3D de la boîte, du sachet et de la bûchette.',role:'Direction artistique, packaging et rendus 3D.',liv:['Boîte 1 kg','Sachets 250 g et 1 kg','Bûchette 7 g']},
   {t:'Les années Bamako',f:'Films, publicités et animations, 2006 – 2018',cl:'DFA Communication',y:2018,d:['film','d2'],c:'svo',m:'mali',fm:1,g:3,ctx:'Douze ans de production à Bamako, de graphiste à directeur de création.',idea:'Tout faire en interne : écrire, tourner, monter, animer, habiller.',make:'Des dizaines de films et d’animations pour Orange Mali, Total, Ecobank, Samsung, le HCR, l’Union européenne, les Douanes maliennes, l’Afrobasket 2011 et les Orange Awards.',role:'Graphiste, puis directeur artistique et directeur de création.',liv:['Spots TV','Films institutionnels','Génériques et habillages','Animations 2D']}
-].map(p=>{if(!p.m)return p;const b=`media/p/${p.m}/`;return {...p,img:b+'poster.webp',imgm:b+'poster-m.webp',loop:p.lp?b+'loop.mp4':'',film:p.fm?b+'film.mp4':'',gal:Array.from({length:p.g||0},(_,i)=>`${b}g${i+1}.webp`)}});L(W);
+].map(p=>{if(!p.m)return p;const b=`media/p/${p.m}/`;return {...p,img:b+'poster.webp',imgm:b+'poster-m.webp',loop:p.lp?b+'loop.mp4':'',film:p.fm?b+'film.mp4':'',gal:Array.from({length:p.g||0},(_,i)=>`${b}g${i+1}.webp`),gd:(GD[p.m]||'').split(' ').filter(Boolean).map(x=>x.split('x').map(Number)),ba:BA[p.m],proc:PROC[p.m],cap:CAPS[p.m]||(PLANCHES.includes(p.m)?Array.from({length:p.g||0},(_,i)=>'Planche '+(i+1)):[])}});L(W);
 const esc=v=>String(v).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 let uid=0;
 /* ---------- visuels 3D animés des projets (CSS 3D, unités relatives au cadre) ---------- */
@@ -1216,6 +1341,7 @@ document.getElementById('exp').innerHTML=CT.parcours.map(j=>`<article class="job
 document.getElementById('dist').innerHTML=CT.distinctions.map(([t,x],i)=>`<div class="aw rv" style="--dl:${i*.1}s"><i aria-hidden="true">★</i><div><h3 class="d">${esc(t)}</h3><p>${esc(x)}</p></div></div>`).join('');
 const mqHTML=L=>{const one=h=>L.map(([n,f])=>`<span class="lg2"${h}><span class="lgi">${f?`<img src="${esc(f)}" alt="" loading="lazy" decoding="async" width="238" height="110">`:''}</span><span class="lgn">${esc(n)}</span></span>`).join('');return one('')+one(' aria-hidden="true"')};
 document.getElementById('mq1').innerHTML=mqHTML(CT.marques);
+if(CT.avis&&CT.avis.length){document.getElementById('avl').innerHTML=CT.avis.map(([q,n,r])=>`<figure class="av rv"><blockquote>${esc(q)}</blockquote><figcaption><b>${esc(n)}</b><span>${esc(r)}</span></figcaption></figure>`).join('');document.getElementById('avis').hidden=false}
 document.getElementById('mq2').innerHTML=mqHTML(CT.institutions);
 document.getElementById('nM').textContent=CT.marques.length+' marques';document.getElementById('nI').textContent=CT.institutions.length+' institutions';
 document.getElementById('st5').innerHTML='<span class="pulse" aria-hidden="true"></span>'+CT.etapes.map(([t,x,o],i)=>`<li class="rv" style="--dl:${(i*.08).toFixed(2)}s">${ico('e'+i)}<h3 class="d">${esc(t)}</h3><p>${esc(x)}</p><small>${esc(o)}</small></li>`).join('');
@@ -1241,7 +1367,11 @@ const flt=document.getElementById('flt'),arc=document.getElementById('arc');
 const drawF=()=>{flt.innerHTML=FL.map(([k,n])=>`<button type="button" data-k="${k}" aria-pressed="${k===fk}">${esc(n)}</button>`).join('')};
 const drawA=()=>{
   const L=W.map((p,i)=>({...p,i})).filter(p=>fk==='all'||p.d.includes(fk));
-  arc.innerHTML=L.length?L.map((p,j)=>`<button type="button" class="it" data-i="${p.i}" style="--n:${j}"><span class="y">${p.y}</span><span class="d">${esc(p.t)}${p.prix?' <i class="star" title="Primé">★</i>':''}</span><span class="m c">${esc(p.cl)}</span><span class="m">${esc(tags(p))}</span><span aria-hidden="true">→</span></button>`).join(''):'<p class="empty">Aucun projet dans cette discipline pour l’instant.</p>';
+  if(!L.length){arc.innerHTML='<p class="empty">Aucun projet dans cette discipline pour l’instant.</p>';return}
+  const top=L.filter(p=>p.ft).slice(0,fk==='all'?8:4),ti=new Set(top.map(p=>p.i)),rest=L.filter(p=>!ti.has(p.i)).sort((a,b)=>b.y-a.y);
+  const star=p=>p.prix?' <i class="star" title="Primé">★</i>':'';
+  arc.innerHTML=(top.length?`<div class="cards">${top.map((p,j)=>`<button type="button" class="card" data-i="${p.i}" style="--n:${j}"><span class="cv"><img src="${esc(p.imgm||p.img)}" alt="" loading="lazy" decoding="async"></span><span class="d">${esc(p.t)}${star(p)}</span><span class="m">${esc(p.cl)} · ${p.y}</span></button>`).join('')}</div>`:'')
+    +(rest.length?`<div class="lst">${rest.map((p,j)=>`<button type="button" class="it" data-i="${p.i}" style="--n:${j}"><span class="y">${p.y}</span><span class="d">${esc(p.t)}${star(p)}</span><span class="m c">${esc(p.cl)}</span><span class="m">${esc(tags(p))}</span><span aria-hidden="true">→</span></button>`).join('')}</div>`:'');
 };
 flt.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fk=b.dataset.k;drawF();drawA()});
 drawF();drawA();
@@ -1259,12 +1389,19 @@ const SITE='https://martimalle.github.io/portfolio/';
 const tt=v=>(window.LANG==='en'&&window.I18N_DATA&&window.I18N_DATA.map[v])||v;
 const waLink=t=>'https://wa.me/'+CT.whatsapp+'?text='+encodeURIComponent(t);
 const WA_SVG='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>';
+const galH=p=>{if(!p.gal||!p.gal.length)return'';const mat=p.d[0]==='cam';
+  return `<div class="gal${mat?' mat':''}">${p.gal.map((g,k)=>{const c=p.cap[k]||'',d=p.gd[k]||[4,3],wide=d[0]/d[1]>1.9;
+    return `<figure${wide?' class="w"':''}><div class="fr"><img src="${esc(g)}" srcset="${esc(g.replace('.webp','-m.webp'))} 720w, ${esc(g)} 1400w" sizes="${wide?'(max-width:700px) 92vw, 80vw':'(max-width:700px) 92vw, 40vw'}" width="${d[0]}" height="${d[1]}" alt="${esc(c?p.t+' — '+c:p.t)}" loading="lazy" decoding="async"></div>${c?`<figcaption>${c.split(' · ').map(x=>`<span>${esc(x)}</span>`).join('')}</figcaption>`:''}</figure>`}).join('')}</div>`};
+const baH=p=>{const b=p.ba,q=p.proc;if(!b&&!q)return'';const src=k=>`media/p/${p.m}/g${k}-m.webp`,dm=k=>p.gd[k-1]||[4,3];
+  const sl=b?`<div class="ba" style="--p:50%"><img src="${src(b[1])}" width="${dm(b[1])[0]}" height="${dm(b[1])[1]}" alt="${esc(b[3])}" loading="lazy" decoding="async"><div class="bb"><img src="${src(b[0])}" alt="${esc(b[2])}" loading="lazy" decoding="async"></div><input type="range" min="0" max="100" value="50" aria-label="Glisser pour comparer"><span class="bl">${esc(b[2])}</span><span class="br">${esc(b[3])}</span></div>`:'';
+  const pr=q?`<div class="proc">${q.map(([k,l])=>`<figure><img src="${src(k)}" width="${dm(k)[0]}" height="${dm(k)[1]}" alt="${esc(l)}" loading="lazy" decoding="async"><figcaption>${esc(l)}</figcaption></figure>`).join('<span class="arr" aria-hidden="true">→</span>')}</div>`:'';
+  return `<section class="bas"><h3>Du croquis au rendu</h3>${sl}${pr}</section>`};
 const open=i=>{
   const p=W[i];
   const da=document.getElementById('dart');
   da.className='dart'+(p.film?' vid':'')+(p.vt?' vt':'');
-  da.innerHTML=p.film?`<video src="${esc(p.film)}" poster="${esc(p.vt?`media/p/${p.m}/fposter.webp`:p.img)}" controls playsinline preload="metadata"></video>`:media(p,p.d[0],p.c,i+1,1);
-  document.getElementById('dbody').innerHTML=`<span class="lab" style="color:var(--g)">${esc(p.f)} — ${esc(p.cl)} — ${p.y}</span><h2 class="d" id="dttl">${esc(p.t)}</h2><div class="fields"><div><h3>Contexte</h3><p>${esc(p.ctx)}</p></div><div><h3>Idée</h3><p>${esc(p.idea)}</p></div><div><h3>Réalisation</h3><p>${esc(p.make)}</p></div><div><h3>Mon rôle</h3><p>${esc(p.role)}</p></div><div><h3>Disciplines</h3><div class="chips">${p.d.map(k=>`<span>${esc(DISC[k])}</span>`).join('')}</div></div><div><h3>Livrables</h3><div class="chips">${p.liv.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div></div>${p.prix?`<p class="dprix">★ ${esc(p.prix)}</p>`:''}${p.gal&&p.gal.length?`<div class="gal">${p.gal.map(g=>`<img src="${esc(g)}" alt="${esc(p.t)}" loading="lazy" decoding="async">`).join('')}</div>`:''}`;
+  da.innerHTML=p.film?`<video src="${esc(p.film)}" poster="${esc(p.vt?`media/p/${p.m}/fposter.webp`:p.img)}" controls playsinline preload="metadata">${SUBS.includes(p.m)?`<track kind="subtitles" srclang="en" label="English" src="media/p/${p.m}/en.vtt"${window.LANG==='en'?' default':''}>`:''}</video>`:media(p,p.d[0],p.c,i+1,1);
+  document.getElementById('dbody').innerHTML=`<span class="lab" style="color:var(--g)">${esc(p.f)} — ${esc(p.cl)} — ${p.y}</span><h2 class="d" id="dttl">${esc(p.t)}</h2><div class="fields"><div><h3>Contexte</h3><p>${esc(p.ctx)}</p></div><div><h3>Idée</h3><p>${esc(p.idea)}</p></div><div><h3>Réalisation</h3><p>${esc(p.make)}</p></div><div><h3>Mon rôle</h3><p>${esc(p.role)}</p></div><div><h3>Disciplines</h3><div class="chips">${p.d.map(k=>`<span>${esc(DISC[k])}</span>`).join('')}</div></div><div><h3>Livrables</h3><div class="chips">${p.liv.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div></div>${p.res?`<div class="dres"><h3>Résultats</h3><p>${esc(p.res)}</p></div>`:''}${p.prix?`<p class="dprix">★ ${esc(p.prix)}</p>`:''}${baH(p)}${galH(p)}`;
   const en=window.LANG==='en',ti=tt(p.t),url=SITE+'p/'+p.m+'/'+(en?'?lang=en':'');
   const msg=en?`Hello Mamadou, I saw “${ti}” in your portfolio and I would like to talk about a similar project.`:`Bonjour Mamadou, j’ai vu « ${ti} » dans votre portfolio et j’aimerais vous parler d’un projet similaire.`;
   document.getElementById('dbody').insertAdjacentHTML('beforeend',`<div class="dcta"><a class="btn wa" href="${esc(waLink(msg))}" target="_blank" rel="noopener">${WA_SVG}<span>Un projet similaire ? Écrivez-moi</span></a><button type="button" class="btn" id="dshare" data-u="${esc(url)}" data-t="${esc(ti)}"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 13v7h14v-7"/></svg><span>Partager ce projet</span></button></div>`);
@@ -1276,6 +1413,12 @@ document.addEventListener('click',async e=>{const b=e.target.closest('#dshare');
   catch(err){if(err&&err.name==='AbortError')return;lab.textContent=u}});
 {const h=decodeURIComponent(location.hash.slice(1)),k=W.findIndex(p=>p.m===h);if(k>=0)setTimeout(()=>open(k),300)}
 {const b=document.getElementById('casplay'),k=W.findIndex(p=>p.m==='omea');if(b&&k>=0)b.addEventListener('click',()=>open(k))}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;const k=W.findIndex(p=>p.m===b.dataset.open);if(k>=0)open(k)});
+{const tl=document.querySelector('.cstab');if(tl){const tabs=[...tl.querySelectorAll('[role=tab]')];
+  const sel=t=>tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;const pn=document.getElementById(x.getAttribute('aria-controls'));pn.hidden=!on;if(on)pn.querySelectorAll('.rv').forEach(r=>r.classList.add('in'))});
+  tl.addEventListener('click',e=>{const t=e.target.closest('[role=tab]');if(t)sel(t)});
+  tl.addEventListener('keydown',e=>{const i=tabs.indexOf(document.activeElement);if(i<0)return;const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;e.preventDefault();const t=tabs[(i+d+tabs.length)%tabs.length];t.focus();sel(t)})}}
+document.addEventListener('input',e=>{const r=e.target.closest('.ba input');if(r)r.parentElement.style.setProperty('--p',r.value+'%')});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)open(+b.dataset.i)});
 document.getElementById('dclose').addEventListener('click',()=>dlg.close());
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
@@ -1287,7 +1430,7 @@ document.getElementById('play').addEventListener('click',e=>{const R=CT.showreel
   document.getElementById('dbody').innerHTML=`<span class="lab" style="color:var(--g)">${esc(CT.nom)} — ${esc(CT.role)}</span><h2 class="d" id="dttl">${esc(CT.showreelTitre)}</h2><p class="lead">${esc(CT.showreelSousTitre)}</p>`;
   pv.classList.remove('on');dlg.showModal();dlg.scrollTop=0});
 /* boucles vidéo muettes : chargées et lues seulement quand elles sont à l'écran */
-{const sd=navigator.connection&&navigator.connection.saveData;
+{const cn=navigator.connection,sd=cn&&(cn.saveData||/(^|-)2g|3g/.test(cn.effectiveType||''));
   if(!rm&&!sd&&'IntersectionObserver' in window){
     const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.preload='auto';const pr=v.play();if(pr)pr.catch(()=>{})}else v.pause()}),{rootMargin:'150px'});
     document.querySelectorAll('video[data-lp]').forEach(v=>io.observe(v))}}
