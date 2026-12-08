@@ -20,7 +20,7 @@ FIT = "scale='min({w},iw)':'min({h},ih)':force_original_aspect_ratio=decrease,sc
 
 
 def run(args):
-    r = subprocess.run([FF, '-hide_banner', '-loglevel', 'error', '-y', *args], capture_output=True, text=True)
+    r = subprocess.run([FF, '-hide_banner', '-loglevel', 'error', '-y', *args], capture_output=True, text=True, errors='replace')
     if r.returncode:
         raise RuntimeError(r.stderr.strip()[-600:])
 
@@ -134,7 +134,7 @@ def montage(parts, dst, w=1280, h=720, crf=30):
         lst = []
         for i, (s, ss, t) in enumerate(parts):
             p = Path(td) / f'{i}.mp4'
-            vf = (f"scale={w}:{h}:force_original_aspect_ratio=decrease,pad={w}:{h}:(ow-iw)/2:(oh-ih)/2:color=black,"
+            vf = (letterbox(SRC / s, ss, t) + f"scale={w}:{h}:force_original_aspect_ratio=decrease,pad={w}:{h}:(ow-iw)/2:(oh-ih)/2:color=black,"
                   f"setsar=1,fps=25,fade=t=in:st=0:d=0.25,fade=t=out:st={t - 0.25}:d=0.25")
             af = f"aresample=48000,aformat=channel_layouts=stereo,afade=t=in:st=0:d=0.2,afade=t=out:st={t - 0.3}:d=0.3"
             run(['-ss', str(ss), '-t', str(t), '-i', str(SRC / s), '-f', 'lavfi', '-t', str(t), '-i',
@@ -151,6 +151,23 @@ def montage(parts, dst, w=1280, h=720, crf=30):
         run(['-f', 'concat', '-safe', '0', '-i', str(Path(td) / 'l.txt'), '-c:v', 'libx264', '-preset', 'slow',
              '-crf', str(crf), '-maxrate', '1800k', '-bufsize', '3600k', '-pix_fmt', 'yuv420p', '-c:a', 'aac',
              '-b:a', '112k', '-movflags', '+faststart', str(dst)])
+
+
+def letterbox(src, ss, t):
+    """Filtre de recadrage des bandes noires d'une vidéo SD 4:3 qui contient une image 16:9 ('' sinon)."""
+    if str(src).lower().endswith(('.png', '.jpg', '.jpeg')):
+        return ''
+    r = subprocess.run([FF, '-hide_banner', '-ss', str(ss), '-t', str(t), '-i', str(src), '-vf', 'cropdetect=24:2:0',
+                        '-f', 'null', '-'], capture_output=True, text=True, errors='replace')
+    crops = [c for c in r.stderr.split() if c.startswith('crop=')]
+    if not crops:
+        return ''
+    cw, ch, cx, cy = map(int, max(set(crops), key=crops.count)[5:].split(':'))
+    probe = subprocess.run([FF.replace('ffmpeg', 'ffprobe'), '-v', 'error', '-select_streams', 'v:0', '-show_entries',
+                            'stream=width,height', '-of', 'csv=p=0', str(src)], capture_output=True, text=True).stdout
+    iw, ih = map(int, probe.split(',')[:2])
+    is_letterbox = iw / ih < 1.5 and cw == iw and 0.68 * ih <= ch <= 0.82 * ih
+    return f'crop={cw}:{ch}:{cx}:{cy},' if is_letterbox else ''
 
 
 def has_audio(src):
@@ -180,7 +197,8 @@ P = {
                                    K + 'SOBRAGUI - XXL - OUTDOOR 260619 - 800x300.jpg', K + 'SOBRAGUI - DOPPEL - OUTDOOR 260619 - 600x900.jpg',
                                    K + 'SOBRAGUI - DOPPEL - OUTDOOR 260619 - 800x300.jpg', K + 'SOBRAGUI - 33 EXPORT - BANDEROLE (198 x 146).jpg',
                                    K + 'SOBRAGUI - Roll Up (80 x 200)4.jpg', K + 'Castel Affichage prix A2.pdf',
-                                   K + 'SOBRAGUI I AFFICHE prix boutique Guini Inter A2 Portrait.pdf']),
+                                   K + 'SOBRAGUI I AFFICHE prix boutique Guini Inter A2 Portrait.pdf',
+                                   K + 'SOBRAGUI - XXL - CANSLEEK - A2 INT a - 40 x 60 .pdf']),
     'akiba': dict(poster=('i', AKI + 'B/Coffe shop P3.175.png'),
                   gal=[AKI + 'A/Coffe shop.168.png', AKI + 'A/Coffe shop.161.png', AKI + 'A/Coffe shop.163.png', AKI + 'A/Coffe shop.164.png',
                        AKI + 'A/Coffe shop.166.png', AKI + 'A/Coffe shop.167.png', AKI + 'B/Coffe shop P3.180.png', AKI + 'B/Coffe shop P3.181.png',
@@ -200,7 +218,8 @@ P = {
                                K + 'OGC I FONDATION 700x300 EDUCATION 1.pdf', K + 'OGC I FONDATION 700x300 SANTE.pdf']),
     'marques': dict(poster=('i', K + 'Sheraton St Valentin 4x3.pdf'),
                     gal=[K + 'KAKEMONO_caprisun_2x0,8m - 121119 a.pdf', K + 'Station Star Oil 24 09 19.pdf', K + 'SGBG I AFFICHAGE AEROPORT I 500x500 2018.pdf',
-                         K + 'UPENDO - A5.pdf', K + 'Bache KAMANOYAH.pdf']),
+                         K + 'UPENDO - A5.pdf', K + 'Bache KAMANOYAH.pdf',
+                         K + 'KAKEMONO_caprisun_2x0,8m - 121119 d.pdf']),
     'sukara': dict(poster=('i', K + 'Packaging 1Kg Boite rendu B.149.png'),
                    gal=[K + 'Packeging sachet 1kg.png', K + 'Buchette 7g A.png']),
     'omea': dict(film=(F + 'JOURNAL OMEA 2eme EDITION MADAGASCAR version courte 29 03 26.mp4', 0, 70), loop=('3D & CGI/JOURNAL OMEA Concept Globe.m4v', 0, 5),
@@ -229,7 +248,8 @@ P = {
     'casablanca': dict(film=(F + 'Spot Resto Casablanca.mp4', 0, None), loop=('3D & CGI/Anim LOGO Casa 1.mp4', 0, 6), poster=('v', F + 'Spot Resto Casablanca.mp4', 18)),
     'coyah': dict(film=(F + 'Spot TV Coyah 26 06 19.mp4', 0, None), loop=(F + 'Spot TV Coyah 26 06 19.mp4', 1), poster=('v', F + 'Spot TV Coyah 26 06 19.mp4', 22),
                   gal=[K + 'SOGECILE I CAMPAGNE 2019 COYAH 12M2.pdf', K + 'Visuel Coyah.jpg', K + 'SOGECILE I CAMPAGNE 2019 COYAH 900x600.pdf',
-                       K + 'BOTTLES ALL-Coyah.png', K + 'parasol-COYAH.jpg', K + 'Kakemono Coyah.pdf']),
+                       K + 'BOTTLES ALL-Coyah.png', K + 'parasol-COYAH.jpg', K + 'Kakemono Coyah.pdf',
+                       K + 'SOGECILE - INSERTION COYAH GO AFRICA b - 190x65mm.pdf', K + 'guirlande COYAH.psd']),
     'sgg': dict(film=(F + 'SGG FInal PAD.mov', 0, None), loop=(F + 'SGG FInal PAD.mov', 18), poster=('v', F + 'SGG FInal PAD.mov', 20)),
     'danastrol': dict(film=(A + 'Spot DANASTROL.mp4', 0, None), loop=(A + 'Spot DANASTROL.mp4', 10), poster=('v', A + 'Spot DANASTROL.mp4', 20)),
     'bibichic': dict(film=(F + 'eef26175-3b81-4de8-8834-071dfe458e21.mp4', 0, None, 540, 960), poster=('v', F + 'eef26175-3b81-4de8-8834-071dfe458e21.mp4', 30),
@@ -265,6 +285,53 @@ P = {
                           (B + 'GENERIQUE TNT SAT AFRICA HD2.mp4', 4, 5), (B + 'UNHCR fr.mov', 30, 5)],
                  galv=[(B + 'Anim Générique Orange Awards.mov', 3), (B + 'Bilboard Afrobasket 2011 (version ORTM).mov', 9.8), (B + 'GENERIQUE TNT SAT AFRICA HD2.mp4', 6)]),
 }
+
+ORIG = Path(__file__).resolve().parent.parent / 'media-originaux'  # rendus transmis directement par Mamadou
+DIAMA, HAJJ = K + 'Spot DIAMABOX Orange 08 12 20 Validé.mov', K + 'Spot Hajj 07 06 18 .mp4'
+P.update({
+    'diamabox': dict(film=(DIAMA, 0, None), loop=(DIAMA, 0.5, 6), poster=('v', DIAMA, 9),
+                     gal=[K + 'DIAMABOX Kakémono2.pdf'], galv=[(DIAMA, 3), (DIAMA, 16), (DIAMA, 27)]),
+    'hajj': dict(film=(HAJJ, 0, None), loop=(HAJJ, 4, 6), poster=('v', HAJJ, 6.8),
+                 gal=['Book/jpg/OGC I PROMO HAJJ I DIGITAL.jpg', 'Book/jpg/OGC I PROMO HAJJ I ROLLUP.jpg', 'Book/jpg/OGC I PROMO HAJJ I A5.jpg',
+                      K + 'OGN Hajj DIGITAL 1280x450.png'],
+                 galv=[(HAJJ, 2.3), (HAJJ, 11.3)]),
+    'orange-mali-3d': dict(poster=('v', B + 'spot crédit beep fr pal.mov', 6.4), loop=(B + 'spot OM Transfert 13.mov', 12, 6),
+                           montage=[(B + 'spot crédit beep fr pal.mov', 2, 6), (B + 'spot OM Transfert 13.mov', 10, 6),
+                                    (B + 'achat dredit Orange Money.mov', 3, 6), (B + 'spot OZ europe.mp4', 2, 6),
+                                    (B + 'Orange zone Afrique 13 fr.mov', 8, 6), (B + 'spot Nefassa générique.mov', 46, 6),
+                                    (B + 'Orange zone Afrique 13 fr.mov', 29.5, 4)],
+                           gal=[K + 'im garçon.psd', K + 'im fille.psd'],
+                           galv=[(B + 'spot OM Transfert 13.mov', 16.4), (B + 'achat dredit Orange Money.mov', 10), (B + 'spot OZ europe.mp4', 31),
+                                 (B + 'spot crédit beep fr pal.mov', 10)]),
+    'orange-mali-promos': dict(poster=('v', B + 'intro cinetour 2014.mp4', 5.9), loop=(B + 'animation plateau CAN.mp4', 0, 6),
+                               montage=[(B + 'teaser 11 million client fr.mp4', 8, 3), (B + 'Tombola SMS gagnant mars 12.mp4', 23, 3),
+                                        (B + 'Tombola smartphone fr TV.mov', 9, 3), (B + 'tombola om seliba fran.mov', 22, 3),
+                                        (B + 'spot smartphones vers 3g+.mp4', 13, 3), (B + 'spot Pixi 2 fr.mov', 12, 3),
+                                        (B + 'spot ITW DUO janv 13.mp4', 12, 3), (B + 'spot idol mini tv fr .mov', 11, 3),
+                                        (B + 'spot forfaits prépayés BlackBerry v3.mov', 4, 3), (B + 'promo blackberry fr.mov', 2, 3),
+                                        (B + 'spot foire aux mobiles fr.mov', 12, 3), (B + 'anim foire terminaux.mp4', 5, 3),
+                                        (B + 'quizz ministars prime 10.mov', 9, 3), (B + 'relance collection foot.mp4', 22, 3),
+                                        (B + 'promo flybox prolong 31 dec fr.mov', 2, 3), (B + 'prolongation flybox HD.mp4', 3, 3),
+                                        (B + "promo bonus 9 ans d'orange fr.mov", 6, 3), (B + 'intro bilan om 13.mp4', 3, 3),
+                                        (B + 'intro cinetour 2014.mp4', 4, 3), (B + 'animation plateau CAN.mp4', 6, 3),
+                                        (B + 'e-learning Orange.mp4', 10, 3), (B + 'Debrief Réseau de distribution 13 000 PDV pal fr.mov', 30, 3),
+                                        (B + 'Penzy-exp02.mov', 20, 3)],
+                               galv=[(B + 'teaser 11 million client fr.mp4', 14.2), (B + 'tombola om seliba fran.mov', 39.8), (B + 'spot Pixi 2 fr.mov', 27.4),
+                                     (B + "promo bonus 9 ans d'orange fr.mov", 20.3), (B + 'quizz ministars prime 10.mov', 38.3), (B + 'animation plateau CAN.mp4', 8)]),
+    'generiques': dict(poster=('v', B + 'intro manutention PB.mp4', 7.5), loop=(B + 'intro manutention PB.mp4', 0, 6),
+                       montage=[(B + 'GENERIQUE TNT SAT AFRICA HD2.mp4', 13, 4), (B + 'anim logo BHM.mp4', 0.5, 4.3),
+                                (B + 'anim REAO.mp4', 3, 4), (B + 'intro manutention PA.mp4', 7, 4), (B + 'intro manutention PB.mp4', 4, 4),
+                                (B + 'intro MAEP2.mp4', 0, 4), (B + 'packshot pasta 2 (converti).mp4', 3, 4), (B + 'transi.mp4', 0, 4),
+                                (B + 'intro 2.mov', 5, 4), (B + 'anim microcred B.mp4', 1, 4), (B + 'anim logo diamond.mp4', 1.5, 4.3),
+                                (B + 'anim logo BMS avec fond.mov', 0, 4.2), (B + 'anim le roi.mp4', 5, 4), (B + 'anim le reine.mp4', 6, 4),
+                                (B + 'spot BNDA.mov', 66, 5), (B + '14 juillet (1280 x 720).mp4', 2, 4), (B + 'Anim Générique Orange Awards.mov', 4, 5)],
+                       galv=[(B + 'GENERIQUE TNT SAT AFRICA HD2.mp4', 18.5), (B + 'anim logo BHM.mp4', 4.5), (B + 'anim logo diamond.mp4', 5.5),
+                             (B + 'packshot pasta 2 (converti).mp4', 6), (B + 'anim le roi.mp4', 9), (B + 'intro 2.mov', 10)]),
+    'sommet-bamako': dict(poster=('i', str(ORIG / 'sommet-bamako/sommet-9.webp')),
+                          gal=[str(ORIG / f'sommet-bamako/sommet-{n}.webp') for n in range(10, 21)]),
+    'star-oil': dict(poster=('i', str(ORIG / 'star-oil/star-3.webp')),
+                     gal=[str(ORIG / f'star-oil/star-{n}.webp') for n in (1, 2, 4, 5)]),
+})
 
 SHOWREEL = [(F + 'Spot Resto Casablanca.mp4', 40, 4), (A + 'Spot Refonte Pass Nuit 25 09 26.mp4', 1, 3.5), ('3D & CGI/Jingle Intro.mp4', 0.5, 4),
             (SOB[0], 0.5, 3.5), (F + 'SGG FInal PAD.mov', 40, 4), (F + 'Spot Resto Casablanca.mp4', 14, 3.5), (A + 'Spot DANASTROL.mp4', 10, 3.5),
