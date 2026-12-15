@@ -298,6 +298,7 @@ EN = {
     "Disponible pour des missions de direction de création et de réalisation.": "Available for creative direction and directing assignments.",
     "Écrire sur WhatsApp": "Message on WhatsApp",
     "Télécharger le CV (PDF)": "Download CV (PDF)",
+    "Voir le CV interactif": "View the interactive CV",
     "Téléphone": "Phone",
     "Ailleurs": "Elsewhere",
     "Mamadou Mallé dessiné, accoudé à une grande lettre M": "Drawing of Mamadou Mallé leaning on a large letter M",

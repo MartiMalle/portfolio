@@ -34,7 +34,7 @@ try{s=localStorage.getItem('lang')}catch(e){}
 var l=q||s||((navigator.language||'fr').toLowerCase().indexOf('fr')===0?'fr':'en');if(l!=='en')l='fr';
 if(q){try{localStorage.setItem('lang',l)}catch(e){}}
 window.LANG=l;document.documentElement.lang=l;
-if(l==='en')document.write('<script src="i18n/en.js?v=4e1784ee"><\/script>');})();
+if(l==='en')document.write('<script src="i18n/en.js?v=50e3f3b3"><\/script>');})();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -904,7 +904,7 @@ html.pasthero .hd nav a{padding-block:14px}
     <p class="lab" style="color:var(--g);margin:0 0 18px">Une campagne, un film, un lieu à capturer ou à aménager</p>
     <a class="big d rv" id="mail" href="mailto:martimalle@gmail.com">Parlons de votre projet →</a>
     <p class="dispo rv"><span class="dot" aria-hidden="true"></span><span data-c="dispo"></span></p>
-    <div class="cta2 rv"><a class="btn wa" id="wa" href="https://wa.me/224626262674" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg><span>Écrire sur WhatsApp</span></a><a class="btn" id="cvdl" href="cv/cv-mamadou-malle-fr.pdf" download><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 20h14"/></svg><span>Télécharger le CV (PDF)</span></a></div>
+    <div class="cta2 rv"><a class="btn wa" id="wa" href="https://wa.me/224626262674" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg><span>Écrire sur WhatsApp</span></a><a class="btn" id="cvdl" href="cv/cv-mamadou-malle-fr.pdf" download><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 20h14"/></svg><span>Télécharger le CV (PDF)</span></a><a class="btn" id="cvweb" href="cv/cv-anime-fr.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span>Voir le CV interactif</span></a></div>
     <div class="ctg rv">
       <div><span class="lab">E-mail</span><span data-c="email">martimalle@gmail.com</span></div>
       <div><span class="lab">Téléphone</span><span id="tels"></span></div>
@@ -1010,6 +1010,8 @@ const CT={
   whatsapp:'224626262674',   /* numéro WhatsApp, chiffres seulement, indicatif compris */
   dispo:'Disponible pour des missions de direction de création et de réalisation.',
   cv:{fr:'cv/cv-mamadou-malle-fr.pdf',en:'cv/cv-mamadou-malle-en.pdf'},
+  /* CV interactif (page animée) */
+  cvweb:{fr:'cv/cv-anime-fr.html',en:'cv/cv-anime-en.html'},
   ville:'Conakry, Guinée',
   reseaux:[['Vimeo','https://vimeo.com'],['Behance','https://www.behance.net'],['Instagram','https://www.instagram.com'],['LinkedIn','https://www.linkedin.com']]  /* à remplacer par vos profils */
 };
@@ -1290,7 +1292,7 @@ const [pre,...fam]=CT.nom.split(' ');
 document.querySelectorAll('.nm>span,.logo').forEach(e=>{e.innerHTML=`<span class="l3">${esc(pre)}</span> ${esc(fam.join(' '))}`});
 document.getElementById('mail').href='mailto:'+CT.email;
 document.getElementById('tels').innerHTML=CT.telephone.split('·').map(t=>t.trim()).map(t=>`<a class="lk" href="tel:${esc(t.replace(/\s/g,''))}">${esc(t)}</a>`).join('<br>');
-document.getElementById('cvdl').href=(CT.cv&&(CT.cv[window.LANG]||CT.cv.fr))||'#';
+document.getElementById('cvdl').href=(CT.cv&&(CT.cv[window.LANG]||CT.cv.fr))||'#'; {const w=document.getElementById('cvweb'),u=CT.cvweb&&(CT.cvweb[window.LANG]||CT.cvweb.fr); if(!u)w.remove(); else w.href=window.claude?'https://martimalle.github.io/portfolio/'+u:u;}
 /* dans l'artefact Claude, les liens de téléchargement simples sont bloqués : on passe par la capacité « downloads » */
 if(window.claude&&typeof window.claude.use==='function'){const a=document.getElementById('cvdl');
   window.claude.use('downloads').then(dl=>{if(!dl)return;let blob=null;fetch(a.getAttribute('href')).then(r=>r.ok?r.blob():null).then(b=>{blob=b}).catch(()=>{});
